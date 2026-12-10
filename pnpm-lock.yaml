@@ -71,8 +71,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       thu-learn-lib:
-        specifier: ^4.2.6
-        version: 4.2.6
+        specifier: ^4.2.7
+        version: 4.2.7
       wouter:
         specifier: ^3.9.0
         version: 3.9.0(react@19.2.4)
@@ -2442,8 +2442,8 @@ packages:
     resolution: {integrity: sha512-ekilCSN1jwRvIbgeg/57YFh8qQDNbwDb9xT/qu2DAHbFFZUicIl4ygVaAvzveMhMVr3LnpSKTNnwt8PoOfmKhQ==}
     hasBin: true
 
-  js-base64@3.7.8:
-    resolution: {integrity: sha512-hNngCeKxIUQiEUN3GPJOkz4wF/YvdUdbNL9hsBcMQTkKzboD7T/q3OYOuuPZLUE6dBxSGpwhk5mwuDud7JVAow==}
+  js-base64@3.9.8:
+    resolution: {integrity: sha512-7NWSBPIxE0LY7ShjVwJYA2YnuzNghaxIj6S6hUbbAOqTf89Kp5UoJCVQ+3rKy1Wa+oK76bGtg/d8kgmTlXQtlw==}
 
   js-sha256@0.10.1:
     resolution: {integrity: sha512-5obBtsz9301ULlsgggLg542s/jqtddfOpV5KJc4hajc9JV8GeY2gZHSVpYBn4nWqAUTJ9v+xwtbJ1mIBgIH5Vw==}
@@ -3273,8 +3273,8 @@ packages:
     resolution: {integrity: sha512-iOBWFgUX7caIZiuutICxVgX1SdxwAVFFKwt1EvMYYec/NWO5meOJ6K5uQxhrYBdQJne4KxiqZc+KptFOWFSI9w==}
     engines: {node: '>=18'}
 
-  sm-crypto@0.4.0:
-    resolution: {integrity: sha512-OexH2V1EqmhXuOIPGoCl55OjMF0wwPUM/zhUjT0Q6vHBeopSRvTNRy76/1eRoFs3VBKt39hdFnxwpFmooHYa2A==}
+  sm-crypto@0.5.9:
+    resolution: {integrity: sha512-zJAkvi6TQ0Y0lJJ2p5k/oZq5VQBcOEF/egYAlleaklApVtRHpblDSHvk2V8LxsjbdYd11PaZOWId7zJhfG1xrg==}
 
   snake-case@3.0.4:
     resolution: {integrity: sha512-LAOh4z89bGQvl9pFfNF8V146i7o7/CqFPbqzYgP+yYzDIDeS9HaNFtXABamRW+AQzEVODcvE79ljJ+8a9YSdMg==}
@@ -3402,8 +3402,8 @@ packages:
   through@2.3.8:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
 
-  thu-learn-lib@4.2.6:
-    resolution: {integrity: sha512-p5kkfeTRF2/vExHEZyS8FIr7Qw1C+FN74xZ5MlsgOfurMYZC7dwfS/iylaTubFikvLO5OLtCL/iVYnd9rIgIjA==}
+  thu-learn-lib@4.2.7:
+    resolution: {integrity: sha512-V+E1ZlfzJ6tBoOZtGGJXPhX5sSd/D6n1TPc+vw5Fa1ISZDTCdpoVT+70Z4xDwgBNhgCsyuCEehaXhgW1jHIwQw==}
 
   tiny-worker@2.3.0:
     resolution: {integrity: sha512-pJ70wq5EAqTAEl9IkGzA+fN0836rycEuz2Cn6yeZ6FRzlVS5IDOkFHpIoEsksPRQV34GDqXm65+OlnZqUSyK2g==}
@@ -5844,7 +5844,7 @@ snapshots:
 
   jiti@2.6.1: {}
 
-  js-base64@3.7.8: {}
+  js-base64@3.9.8: {}
 
   js-sha256@0.10.1: {}
 
@@ -6985,7 +6985,7 @@ snapshots:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
 
-  sm-crypto@0.4.0:
+  sm-crypto@0.5.9:
     dependencies:
       jsbn: 1.1.0
 
@@ -7122,13 +7122,13 @@ snapshots:
 
   through@2.3.8: {}
 
-  thu-learn-lib@4.2.6:
+  thu-learn-lib@4.2.7:
     dependencies:
       cheerio: 1.2.0
       entities: 7.0.1
-      js-base64: 3.7.8
+      js-base64: 3.9.8
       node-fetch-native: 1.6.7
-      sm-crypto: 0.4.0
+      sm-crypto: 0.5.9
 
   tiny-worker@2.3.0:
     dependencies:

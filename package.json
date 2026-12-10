@@ -1,6 +1,6 @@
 {
   "name": "learn-helper",
-  "version": "4.7.2",
+  "version": "4.7.3",
   "author": "Harry Chen",
   "license": "MIT",
   "private": true,
@@ -65,7 +65,7 @@
     "react-redux": "^9.2.0",
     "redux-logger": "^3.0.6",
     "rehype-mdx-import-media": "^1.2.0",
-    "thu-learn-lib": "^4.2.6",
+    "thu-learn-lib": "^4.2.7",
     "wouter": "^3.9.0"
   },
   "packageManager": "pnpm@10.29.3"

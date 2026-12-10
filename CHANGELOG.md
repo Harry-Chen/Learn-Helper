@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.7.3
+
+- FIX Auto-login failure after Web Learning updated the SSO roaming endpoint ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))
+
 ## 4.7.2
 
 - FIX Empty homework description ([#173](https://github.com/Harry-Chen/Learn-Helper/issues/173))
