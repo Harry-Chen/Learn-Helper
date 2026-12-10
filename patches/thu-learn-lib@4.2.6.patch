@@ -1,0 +1,10 @@
+diff --git a/lib/index.mjs b/lib/index.mjs
+--- a/lib/index.mjs
++++ b/lib/index.mjs
+@@ -270,5 +270,5 @@
+ const ID_LOGIN_CHECK = `${ID_PREFIX}/do/off/ui/auth/login/check`;
+ const ID_LOGIN_CHECK_SINGLE = `${ID_PREFIX}/do/off/ui/auth/login/checkSingle`;
+-const LEARN_AUTH_ROAM = (ticket) => `${LEARN_PREFIX}/b/j_spring_security_thauth_roaming_entry?ticket=${ticket}`;
++const LEARN_AUTH_ROAM = (ticket) => `${LEARN_PREFIX}/f/j_spring_security_thauth_roaming_entry?ticket=${ticket}`;
+ const LEARN_LOGOUT = `${LEARN_PREFIX}/f/j_spring_security_logout`;
+ const LEARN_HOMEPAGE = (courseType) => {

@@ -12,3 +12,6 @@ overrides:
 
 publicHoistPattern:
   - "@lingui/conf"
+
+patchedDependencies:
+  thu-learn-lib@4.2.6: patches/thu-learn-lib@4.2.6.patch

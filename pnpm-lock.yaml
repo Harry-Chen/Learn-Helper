@@ -9,6 +9,11 @@ overrides:
   parse5: npm:fake-parse5
   parse5-htmlparser2-tree-adapter: npm:fake-parse5
 
+patchedDependencies:
+  thu-learn-lib@4.2.6:
+    hash: 6b91e31cd6ec7823e3004dbeca4cf683db4dc7394a302b8048db5ca6ce570ee0
+    path: patches/thu-learn-lib@4.2.6.patch
+
 importers:
 
   .:
@@ -72,7 +77,7 @@ importers:
         version: 1.2.0
       thu-learn-lib:
         specifier: ^4.2.6
-        version: 4.2.6
+        version: 4.2.6(patch_hash=6b91e31cd6ec7823e3004dbeca4cf683db4dc7394a302b8048db5ca6ce570ee0)
       wouter:
         specifier: ^3.9.0
         version: 3.9.0(react@19.2.4)
@@ -7122,7 +7127,7 @@ snapshots:
 
   through@2.3.8: {}
 
-  thu-learn-lib@4.2.6:
+  thu-learn-lib@4.2.6(patch_hash=6b91e31cd6ec7823e3004dbeca4cf683db4dc7394a302b8048db5ca6ce570ee0):
     dependencies:
       cheerio: 1.2.0
       entities: 7.0.1
