@@ -11,6 +11,8 @@ function isValidBrowserFp(value: unknown): value is string {
     typeof value === 'string' &&
     value.length > 0 &&
     value !== 'undefined' &&
+    // Mirrors id.tsinghua.edu.cn's localstorageUtil.getFinger3FromLocal(), which treats
+    // legacy "[202..." values in browser_fp as invalid and falls back to `*fingerKey`.
     !value.startsWith('[202')
   );
 }
