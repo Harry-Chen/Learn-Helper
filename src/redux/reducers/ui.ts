@@ -85,7 +85,7 @@ export const uiSlice = createSlice({
     loadMoreCard: (state) => {
       state.cardVisibilityThreshold += CARD_BATCH_LOAD_SIZE;
     },
-    setCardList: (state, action: PayloadAction<CardEntry[]>) => {
+    setCardList: (state, action: PayloadAction<UiState['cardList']>) => {
       state.cardList = action.payload;
     },
     setCardFilter: (state, action: PayloadAction<CardFilter>) => {

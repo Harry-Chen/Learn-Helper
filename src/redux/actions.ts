@@ -14,7 +14,7 @@ import {
 
 import { version as currentVersion } from '../../package.json';
 import { STORAGE_KEY_REDUX, STORAGE_KEY_REDUX_LEGACY, STORAGE_KEY_VERSION } from '../constants';
-import type { ContentInfo, FileInfo } from '../types/data';
+import type { ContentInfo } from '../types/data';
 import { getStoredCredential, storeCredential } from '../utils/auth';
 import { initiateFileDownload } from '../utils/download';
 import { clearStoredFinger, getFinger } from '../utils/finger';
@@ -129,13 +129,11 @@ export const refresh = (): AppThunk<Promise<void>> => async (dispatch, getState)
     const uiState = getState().ui;
     const currentProgress = uiState.loadingProgress!;
     const index = progresses.indexOf(currentProgress);
-    let nextProgress = 100;
-    if (index >= 0 && index < progresses.length) {
-      nextProgress = progresses[index + 1];
-    } else {
+    const nextProgress = index < 0 ? undefined : progresses[index + 1];
+    if (nextProgress === undefined) {
       console.warn(`Next progress not found, current ${currentProgress}`, progresses);
     }
-    dispatch(setLoadingProgress(nextProgress));
+    dispatch(setLoadingProgress(nextProgress ?? 100));
   };
 
   try {
@@ -251,13 +249,7 @@ export const refresh = (): AppThunk<Promise<void>> => async (dispatch, getState)
   dispatch(updateFinished());
   dispatch(refreshCardList());
 
-  // wait some time before hiding progress bar
-  new Promise<void>((resolve) => {
-    setTimeout(() => {
-      dispatch(setLoadingProgress());
-      resolve();
-    }, 1000);
-  });
+  setTimeout(() => dispatch(setLoadingProgress()), 1000);
 };
 
 export const syncLanguage = (): AppThunk<Promise<void>> => async (_dispatch, getState) => {
@@ -318,6 +310,7 @@ export const refreshCardList = (): AppThunk<void> => (dispatch, getState) => {
     );
   }
 
+  const now = Date.now();
   dispatch(
     setCardList(
       contents
@@ -329,8 +322,8 @@ export const refreshCardList = (): AppThunk<void> => (dispatch, getState) => {
               : !contentIgnore[c.courseId]?.[c.type] && !c.ignored,
         )
         .sort((a, b) => {
-          const aNotDue = a.type === ContentType.HOMEWORK && a.date.getTime() > Date.now();
-          const bNotDue = b.type === ContentType.HOMEWORK && b.date.getTime() > Date.now();
+          const aNotDue = a.type === ContentType.HOMEWORK && a.date.getTime() > now;
+          const bNotDue = b.type === ContentType.HOMEWORK && b.date.getTime() > now;
           return (
             compareBoolean(a.starred, b.starred) ||
             compareBoolean(!a.hasRead, !b.hasRead) ||
@@ -351,15 +344,14 @@ export const downloadAllUnreadFiles =
     const helper = getState().helper.helper;
     try {
       await helper.getSemesterIdList();
-    } catch (_e) {
+    } catch {
       enqueueSnackbar(t`登录已过期，请刷新后重试`, { variant: 'error' });
       return;
     }
     for (const c of contents) {
       if (c.type === ContentType.FILE && !c.hasRead) {
-        const file = c as FileInfo;
-        initiateFileDownload(file.downloadUrl);
-        dispatch(toggleReadState({ id: file.id, type: ContentType.FILE, state: true }));
+        void initiateFileDownload(c.downloadUrl);
+        dispatch(toggleReadState({ id: c.id, type: ContentType.FILE, state: true }));
       }
     }
   };
@@ -378,7 +370,10 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
   }
 
   const { [STORAGE_KEY_VERSION]: oldVersion, [STORAGE_KEY_REDUX]: oldData } =
-    await browser.storage.local.get([STORAGE_KEY_VERSION, STORAGE_KEY_REDUX]);
+    await browser.storage.local.get<Record<string, string>>([
+      STORAGE_KEY_VERSION,
+      STORAGE_KEY_REDUX,
+    ]);
 
   const result: LoadResult = {};
 
@@ -407,30 +402,24 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
     } else {
       try {
         if (compareVersion(oldVersion, '4.6.0', '<')) {
+          const { [STORAGE_KEY_REDUX_LEGACY]: legacy } =
+            await browser.storage.local.get(STORAGE_KEY_REDUX_LEGACY);
+          if (typeof legacy !== 'string') throw new Error('Missing legacy Redux data');
           dispatch(
             loadData(
-              JSON.parse(
-                JSON.parse(
-                  JSON.parse(
-                    (await browser.storage.local.get([STORAGE_KEY_REDUX_LEGACY]))[
-                      STORAGE_KEY_REDUX_LEGACY
-                    ],
-                  ).data,
-                ),
-                (key, value) => {
-                  if (typeof value === 'object' && '$jsan' in value) {
-                    // parse jsan
-                    // from https://github.com/kolodny/jsan/blob/7216568a9a7969dfa81b834236595e862fdde984/lib/utils.js#L23C48-L23C48
-                    const type = value.$jsan[0];
-                    const rest = value.$jsan.slice(1);
-                    if (type === 'd') return new Date(+rest);
-                    if (type === 'u') return undefined;
-                    // other types is not needed;
-                  }
-                  if (key.endsWith('Map')) return value.data;
-                  return value;
-                },
-              ),
+              JSON.parse(JSON.parse(JSON.parse(legacy).data), (key, value) => {
+                if (typeof value === 'object' && '$jsan' in value) {
+                  // parse jsan
+                  // from https://github.com/kolodny/jsan/blob/7216568a9a7969dfa81b834236595e862fdde984/lib/utils.js#L23C48-L23C48
+                  const type = value.$jsan[0];
+                  const rest = value.$jsan.slice(1);
+                  if (type === 'd') return new Date(+rest);
+                  if (type === 'u') return undefined;
+                  // other types is not needed;
+                }
+                if (key.endsWith('Map')) return value.data;
+                return value;
+              }),
             ),
           );
         }
@@ -470,7 +459,7 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
 
   dispatch(updateCourseNames());
   dispatch(refreshCardList());
-  dispatch(tryLoginSilently());
+  void dispatch(tryLoginSilently());
   return result;
 };
 

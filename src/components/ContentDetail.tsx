@@ -7,7 +7,6 @@ import { type ReactNode, useState } from 'react';
 import { ContentType, type RemoteFile } from 'thu-learn-lib';
 import { useLocation } from 'wouter';
 
-import styles from '../css/page.module.css';
 import type { ContentInfo, FileInfo, HomeworkInfo, NotificationInfo } from '../types/data';
 import {
   formatDateTime,
@@ -17,6 +16,7 @@ import {
   html2text,
 } from '../utils/format';
 import IframeWrapper from './IframeWrapper';
+import styles from '../css/page.module.css';
 
 // const initialState = {
 //   frameUrl: undefined as string | undefined,
@@ -35,7 +35,6 @@ const Line = ({ title, children, __html }: LineProps) => {
   return (
     <tr className={styles.content_detail_line}>
       <td>{_(title)}</td>
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: no reason */}
       {__html ? <td dangerouslySetInnerHTML={{ __html }} /> : <td>{children}</td>}
     </tr>
   );
@@ -254,7 +253,6 @@ const ContentDetail = ({ content }: ContentDetailProps) => {
       </section>
       <Paper
         className={styles.content_detail_content}
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: no reason
         dangerouslySetInnerHTML={{ __html: contentDetail }}
       />
       {showPreviewFrame && !preview && (

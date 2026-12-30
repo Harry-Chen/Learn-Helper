@@ -3,15 +3,16 @@ import {
   ContentType,
   type CourseContent,
   type CourseInfo,
-  type Homework,
   type SemesterInfo,
   SemesterType,
 } from 'thu-learn-lib';
 
 import type {
+  ContentInfo,
   DiscussionInfo,
   FileInfo,
   HomeworkInfo,
+  ICardData,
   NotificationInfo,
   QuestionInfo,
   SupportedContentType,
@@ -65,66 +66,39 @@ const initialState: DataState = {
 };
 
 function update<T extends SupportedContentType>(
-  state: DataState,
+  oldData: Record<string, ContentInfo>,
   contentType: T,
   fetchedData: CourseContent<T>,
 ) {
-  const oldData = state[`${contentType}Map`];
-
-  const result = {} as typeof oldData;
-  const dateKeyMap = {
-    [ContentType.NOTIFICATION]: 'publishTime',
-    [ContentType.FILE]: 'uploadTime',
-    [ContentType.HOMEWORK]: 'deadline',
-    [ContentType.DISCUSSION]: 'publishTime',
-    [ContentType.QUESTION]: 'publishTime',
-  } as const;
-  const dateKey = dateKeyMap[contentType];
-
-  // we always use the fetched data
-  for (const [cid, contents] of Object.entries(fetchedData)) {
-    for (const c of contents) {
-      // compare the time of two contents (including undefined)
-      // if they differ, mark the content as unread
-      const oldContent = oldData[c.id];
-      // FIXME: type issues
-      const newDate = c[dateKey];
-      let updated = true;
-      if (oldContent) {
-        if (newDate.getTime() === oldContent[dateKey].getTime()) {
-          // the date is not modified
-          updated = false;
-          if (contentType === ContentType.HOMEWORK) {
-            const oldGradeTime = (oldContent as Homework).gradeTime;
-            const newGradeTime = (c as Homework).gradeTime;
-            if (newGradeTime && !oldGradeTime) {
-              // newly-graded homework
-              updated = true;
-            } else if (
-              newGradeTime &&
-              oldGradeTime &&
-              // re-graded homework
-              newGradeTime.getTime() !== oldGradeTime.getTime()
-            ) {
-              updated = true;
-            }
-          }
-        }
-      }
-      // copy other attributes either way
-      result[c.id] = {
-        ...c,
-        courseId: cid,
-        ignored: oldContent?.ignored ?? false,
+  const result: Record<string, ICardData<T>> = {};
+  for (const [courseId, contents] of Object.entries(fetchedData)) {
+    for (const content of contents) {
+      const old = oldData[content.id];
+      const date =
+        'deadline' in content
+          ? content.deadline
+          : 'uploadTime' in content
+            ? content.uploadTime
+            : content.publishTime;
+      const newGrade =
+        'deadline' in content &&
+        content.gradeTime &&
+        (old?.type !== ContentType.HOMEWORK ||
+          content.gradeTime.getTime() !== old.gradeTime?.getTime());
+      const card = {
+        ...content,
+        courseId,
         type: contentType,
-        date: newDate,
-        hasRead: !updated && (oldContent?.hasRead ?? false),
-        starred: oldContent?.starred ?? false,
+        date,
+        ignored: old?.ignored ?? false,
+        hasRead: !!old?.hasRead && date.getTime() === old.date.getTime() && !newGrade,
+        starred: old?.starred ?? false,
       };
+      result[content.id] = card;
     }
   }
 
-  state[`${contentType}Map`] = result;
+  return result;
 }
 
 interface ToggleStatePayload {
@@ -171,27 +145,31 @@ export const dataSlice = createSlice({
       }
     },
     updateNotification: (state, action: PayloadAction<CourseContent<ContentType.NOTIFICATION>>) => {
-      update(state, ContentType.NOTIFICATION, action.payload);
+      state.notificationMap = update(
+        state.notificationMap,
+        ContentType.NOTIFICATION,
+        action.payload,
+      );
       state.lastUpdateTime = new Date();
       state.updateFinished = false;
     },
     updateFile: (state, action: PayloadAction<CourseContent<ContentType.FILE>>) => {
-      update(state, ContentType.FILE, action.payload);
+      state.fileMap = update(state.fileMap, ContentType.FILE, action.payload);
       state.lastUpdateTime = new Date();
       state.updateFinished = false;
     },
     updateHomework: (state, action: PayloadAction<CourseContent<ContentType.HOMEWORK>>) => {
-      update(state, ContentType.HOMEWORK, action.payload);
+      state.homeworkMap = update(state.homeworkMap, ContentType.HOMEWORK, action.payload);
       state.lastUpdateTime = new Date();
       state.updateFinished = false;
     },
     updateDiscussion: (state, action: PayloadAction<CourseContent<ContentType.DISCUSSION>>) => {
-      update(state, ContentType.DISCUSSION, action.payload);
+      state.discussionMap = update(state.discussionMap, ContentType.DISCUSSION, action.payload);
       state.lastUpdateTime = new Date();
       state.updateFinished = false;
     },
     updateQuestion: (state, action: PayloadAction<CourseContent<ContentType.QUESTION>>) => {
-      update(state, ContentType.QUESTION, action.payload);
+      state.questionMap = update(state.questionMap, ContentType.QUESTION, action.payload);
       state.lastUpdateTime = new Date();
       state.updateFinished = false;
     },
@@ -199,16 +177,20 @@ export const dataSlice = createSlice({
       state.updateFinished = true;
     },
     toggleReadState: (state, action: PayloadAction<ToggleStatePayload>) => {
-      state[`${action.payload.type}Map`][action.payload.id].hasRead = action.payload.state;
+      const content = state[`${action.payload.type}Map`][action.payload.id];
+      if (content) content.hasRead = action.payload.state;
     },
     toggleStarState: (state, action: PayloadAction<ToggleStatePayload>) => {
-      state[`${action.payload.type}Map`][action.payload.id].starred = action.payload.state;
+      const content = state[`${action.payload.type}Map`][action.payload.id];
+      if (content) content.starred = action.payload.state;
     },
     toggleIgnoreState: (state, action: PayloadAction<ToggleStatePayload>) => {
-      state[`${action.payload.type}Map`][action.payload.id].ignored = action.payload.state;
+      const content = state[`${action.payload.type}Map`][action.payload.id];
+      if (content) content.ignored = action.payload.state;
     },
     toggleContentIgnore: (state, action: PayloadAction<ToggleStatePayload>) => {
-      state.contentIgnore[action.payload.id][action.payload.type] = action.payload.state;
+      const ignore = state.contentIgnore[action.payload.id];
+      if (ignore) ignore[action.payload.type] = action.payload.state;
     },
     resetContentIgnore: (state) => {
       state.contentIgnore = Object.fromEntries(

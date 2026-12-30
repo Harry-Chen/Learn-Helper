@@ -1,8 +1,8 @@
 const open = async () => {
   const url = browser.runtime.getURL('/index.html');
-  const tabs = await browser.tabs.query({ url });
-  if (tabs.length) {
-    await browser.tabs.update(tabs[0].id, { active: true });
+  const [tab] = await browser.tabs.query({ url });
+  if (tab) {
+    await browser.tabs.update(tab.id, { active: true });
   } else {
     await browser.tabs.create({ url });
   }

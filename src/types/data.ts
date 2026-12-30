@@ -1,42 +1,19 @@
-import type {
-  ContentType,
-  Discussion,
-  File,
-  Homework,
-  Notification,
-  Question,
-} from 'thu-learn-lib';
+import type { ContentType, ContentTypeMap } from 'thu-learn-lib';
 
-interface ICourseRef {
+export type ICardData<T extends SupportedContentType> = ContentTypeMap[T] & {
   courseId: string;
-}
-
-interface ICardStatus {
-  type: ContentType;
-  id: string;
+  type: T;
   date: Date;
+  ignored: boolean;
   hasRead: boolean;
   starred: boolean;
-  ignored: boolean;
-}
+};
 
-type ICardData = ICourseRef & ICardStatus;
-
-export interface NotificationInfo extends Notification, ICardData {
-  type: ContentType.NOTIFICATION;
-}
-export interface HomeworkInfo extends Homework, ICardData {
-  type: ContentType.HOMEWORK;
-}
-export interface FileInfo extends File, ICardData {
-  type: ContentType.FILE;
-}
-export interface DiscussionInfo extends Discussion, ICardData {
-  type: ContentType.DISCUSSION;
-}
-export interface QuestionInfo extends Question, ICardData {
-  type: ContentType.QUESTION;
-}
+export type NotificationInfo = ICardData<ContentType.NOTIFICATION>;
+export type HomeworkInfo = ICardData<ContentType.HOMEWORK>;
+export type FileInfo = ICardData<ContentType.FILE>;
+export type DiscussionInfo = ICardData<ContentType.DISCUSSION>;
+export type QuestionInfo = ICardData<ContentType.QUESTION>;
 
 export type ContentInfo =
   | NotificationInfo

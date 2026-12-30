@@ -13,10 +13,10 @@ import { useEffect, useMemo } from 'react';
 import IconThumbtack from '~icons/fa6-solid/thumbtack';
 
 import { SUMMARY_FUNC_LIST } from '../constants/ui';
-import styles from '../css/list.module.css';
 import { refreshCardList, setCardFilter } from '../redux/actions';
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
 import { selectUnreadMap } from '../redux/selectors';
+import styles from '../css/list.module.css';
 
 const SummaryList = () => {
   const { _ } = useLingui();

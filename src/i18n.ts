@@ -11,9 +11,8 @@ i18n.load({
   zh: messagesZH,
 });
 
-const { [STORAGE_KEY_LANGUAGE]: storedLanguage } = await browser.storage.local.get([
-  STORAGE_KEY_LANGUAGE,
-]);
+const { [STORAGE_KEY_LANGUAGE]: storedLanguage } =
+  await browser.storage.local.get<Record<string, Language>>(STORAGE_KEY_LANGUAGE);
 i18n.activate(storedLanguage || new Intl.Locale(browser.i18n.getUILanguage()).language);
 
 i18n.on('change', async () => {

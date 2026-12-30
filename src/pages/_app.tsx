@@ -44,7 +44,6 @@ import {
 } from '../components/dialogs';
 import SettingList from '../components/SettingList';
 import SummaryList from '../components/SummaryList';
-import styles from '../css/main.module.css';
 import type { Language } from '../i18n';
 import {
   loadApp,
@@ -65,6 +64,7 @@ import Doc from './doc/_doc';
 import ContentIgnoreSetting from './settings';
 import Web from './web';
 import Welcome from './welcome';
+import styles from '../css/main.module.css';
 
 const LanguageSwitcher = () => {
   const { i18n } = useLingui();
@@ -73,7 +73,7 @@ const LanguageSwitcher = () => {
   const popupState = usePopupState({ variant: 'popover', popupId: 'languageMenu' });
   const handle = (lang: Language) => {
     i18n.activate(lang);
-    dispatch(syncLanguage());
+    void dispatch(syncLanguage());
     popupState.close();
   };
 
@@ -227,9 +227,10 @@ const AppDrawer = () => {
               )}
             </Toolbar>
             <Toolbar
-              className={classnames(styles.sidebar_header_right, {
-                [styles.sidebar_filter_shown]: filterShown,
-              })}
+              className={classnames(
+                styles.sidebar_header_right,
+                filterShown && styles.sidebar_filter_shown,
+              )}
             >
               <Typography variant="h6" className={styles.sidebar_cardlist_name} noWrap>
                 {cardListTitle.map((part) => _(part)).join('-')}
@@ -323,7 +324,7 @@ const Fallback = ({ error, errorInfo }: FallbackProps & { errorInfo: ErrorInfo |
       <Typography variant="body1" className={styles.app_error_text}>
         <Trans>错误信息：</Trans>
         <br />
-        <code>{error.stack ?? `${error.name}: ${error.message}`}</code>
+        <code>{error instanceof Error ? (error.stack ?? error.toString()) : String(error)}</code>
       </Typography>
       <Typography variant="body1" className={styles.app_error_text}>
         <Trans>错误组件：</Trans>
@@ -345,18 +346,20 @@ const App = () => {
   const [_, navigate] = useLocation();
 
   useEffect(() => {
-    dispatch(loadApp()).then((res) => {
-      if (res.navigate) {
-        navigate(`/doc/${res.navigate}`);
-      }
-    });
+    dispatch(loadApp())
+      .then((res) => {
+        if (res.navigate) {
+          navigate(`/doc/${res.navigate}`);
+        }
+      })
+      .catch(console.error);
     // keep login state
     const handle = window.setInterval(() => dispatch(tryLoginSilently()), 14 * 60 * 1000); // < 15 minutes and as long as possible
     return () => window.clearInterval(handle);
   }, [dispatch, navigate]);
 
   useEffect(() => {
-    interceptCsrfRequest(csrf);
+    interceptCsrfRequest(csrf).catch(console.error);
   }, [csrf]);
 
   return (
@@ -379,11 +382,7 @@ const App = () => {
           </header>
           <AppDrawer />
           {/* detail area */}
-          <aside
-            className={classnames(styles.pane_content, {
-              [styles.pane_fullscreen]: paneHidden,
-            })}
-          >
+          <aside className={classnames(styles.pane_content, paneHidden && styles.pane_fullscreen)}>
             <Toolbar />
             <Switch>
               <Route path="/" component={Welcome} />

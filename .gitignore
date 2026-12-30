@@ -15,7 +15,6 @@ stats-*.json
 .wxt
 web-ext.config.ts
 *.local
-.swc
 
 # Editor directories and files
 .vscode/*

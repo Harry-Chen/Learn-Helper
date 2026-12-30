@@ -30,7 +30,7 @@ export async function getStoredCredential() {
   const res = await browser.storage.local.get([STORAGE_KEY_USERNAME, STORAGE_KEY_PASSWORD]);
   const username = res[STORAGE_KEY_USERNAME];
   const password = res[STORAGE_KEY_PASSWORD];
-  if (username !== undefined && password !== undefined) {
+  if (typeof username === 'string' && typeof password === 'string') {
     const decipherImpl = decipher(STORAGE_SALT);
     return {
       username: decipherImpl(username),

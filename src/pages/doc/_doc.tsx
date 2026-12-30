@@ -2,10 +2,10 @@ import { Trans } from '@lingui/react/macro';
 import classNames from 'classnames';
 import { Link, Route } from 'wouter';
 
-import styles from '../../css/doc.module.css';
 import About from './about';
 import Changelog from './changelog';
 import Readme from './readme';
+import styles from '../../css/doc.module.css';
 
 const Doc = () => {
   return (

@@ -7,12 +7,12 @@ import { Provider } from 'react-redux';
 import { Router } from 'wouter';
 import { useHashLocation } from 'wouter/use-hash-location';
 
+import App from './pages/_app';
 import { store } from './redux/store';
 import { theme } from './theme';
-import { printWelcomeMessage } from './utils/console';
 import './i18n';
 import './css/scrollbar.css';
-import App from './pages/_app';
+import { printWelcomeMessage } from './utils/console';
 
 const root = createRoot(document.querySelector('#main')!);
 root.render(

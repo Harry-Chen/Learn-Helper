@@ -2,9 +2,9 @@ import { Trans } from '@lingui/react/macro';
 import classNames from 'classnames';
 import { Link } from 'wouter';
 
-import styles from '../css/doc.module.css';
 import bg from '../image/bg.png';
 import bgDark from '../image/bg_dark.png';
+import styles from '../css/doc.module.css';
 
 const Welcome = () => {
   return (

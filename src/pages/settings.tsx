@@ -13,14 +13,13 @@ import {
 } from '@mui/material';
 
 import { COURSE_MAIN_FUNC } from '../constants/ui';
-import styles from '../css/page.module.css';
 import { resetContentIgnore, toggleContentIgnore } from '../redux/actions';
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import styles from '../css/page.module.css';
 
 const ContentIgnoreSetting = () => {
   const { _ } = useLingui();
   const dispatch = useAppDispatch();
-  const courses = useAppSelector((state) => state.data.courseMap);
   const contentIgnore = useAppSelector((state) => state.data.contentIgnore);
 
   return (
@@ -54,7 +53,7 @@ const ContentIgnoreSetting = () => {
               {Object.entries(contentIgnore).map(([cid, ignore]) => (
                 <TableRow key={cid}>
                   <TableCell component="th" scope="row" key={cid}>
-                    {_({ id: `course-${courses[cid].id}` })}
+                    {_({ id: `course-${cid}` })}
                   </TableCell>
                   {Object.values(COURSE_MAIN_FUNC).map((func) => (
                     <TableCell align="center" key={func.type}>

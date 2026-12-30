@@ -1,11 +1,10 @@
 import { execSync } from 'node:child_process';
 import { lingui } from '@lingui/vite-plugin';
 import mdx from '@mdx-js/rollup';
-import react from '@vitejs/plugin-react-swc';
+import react from '@vitejs/plugin-react';
 import Randomstring from 'randomstring';
 import rehypeMdxImportMedia from 'rehype-mdx-import-media';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
-import preserveDirectives from 'rollup-preserve-directives';
 import icons from 'unplugin-icons/vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { defineConfig } from 'wxt';
@@ -54,32 +53,13 @@ export default defineConfig({
         }),
       },
       icons({ compiler: 'jsx', jsx: 'react' }),
-      react({ plugins: [['@lingui/swc-plugin', {}]] }),
-      preserveDirectives(),
-      lingui(),
+      react(),
+      lingui({ macroTransform: true }),
       ViteImageOptimizer(),
     ],
     build: {
       target: 'esnext',
       sourcemap: mode === 'development',
-      ...(mode === 'production' && {
-        minify: 'terser',
-        terserOptions: {
-          format: {
-            comments: false,
-            ecma: 2018,
-          },
-        },
-        cssMinify: true,
-      }),
-      rollupOptions: {
-        output: {
-          inlineDynamicImports: false,
-        },
-      },
-      // for some reason this error will appear if we use code-splitting:
-      //  Invalid value "iife" for option "output.format" - UMD and IIFE output formats are not supported for code-splitting builds.
-      chunkSizeWarningLimit: 2000,
     },
   }),
   manifestVersion: 3,
@@ -109,7 +89,7 @@ export default defineConfig({
   zip: {
     artifactTemplate: `{{name}}-{{version}}-${gitBranch}-${gitVersion}-{{browser}}.zip`,
     sourcesTemplate: `{{name}}-{{version}}-${gitBranch}-${gitVersion}-sources.zip`,
-    excludeSources: ['design/**'],
+    excludeSources: ['design/**', 'stats.html'],
   },
   outDir: 'dist',
 });

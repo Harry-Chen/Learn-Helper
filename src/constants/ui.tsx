@@ -160,7 +160,7 @@ export const SETTINGS_FUNC_LIST = [
     icon: <IconArrowsRotate />,
     name: msg`手动刷新`,
     handler: (dispatch: AppDispatch) => {
-      dispatch(refresh());
+      void dispatch(refresh());
     },
   },
   {

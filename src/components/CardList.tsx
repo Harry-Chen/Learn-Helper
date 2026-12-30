@@ -4,34 +4,32 @@ import cn from 'classnames';
 import { memoize } from 'proxy-memoize';
 import { useEffect, useRef, useState } from 'react';
 import { ContentType } from 'thu-learn-lib';
-import styles from '../css/list.module.css';
 import { downloadAllUnreadFiles, loadMoreCard } from '../redux/actions';
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import type { ContentInfo } from '../types/data';
 import ContentCard from './ContentCard';
+import styles from '../css/list.module.css';
+
+const DAY = 24 * 60 * 60 * 1000;
 
 const CardList = () => {
   const dispatch = useAppDispatch();
   const threshold = useAppSelector((state) => state.ui.cardVisibilityThreshold);
-  const originalCardList = useAppSelector((state) => state.ui.cardList);
-
-  const [_onTop, setOnTop] = useState(true);
+  const entries = useAppSelector((state) => state.ui.cardList);
+  const [now, setNow] = useState(Date.now);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    void originalCardList;
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = 0;
-      setOnTop(true);
-    }
-  }, [originalCardList]);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [entries]);
 
   const cards = useAppSelector(
     memoize((state) =>
       state.helper.loggedIn
-        ? originalCardList
+        ? entries
             .map(({ type, id }) => state.data[`${type}Map`][id])
             .filter(
-              (c) =>
+              (c): c is ContentInfo =>
                 !!c &&
                 c.title
                   .toLocaleLowerCase()
@@ -47,13 +45,24 @@ const CardList = () => {
   }, 0);
   const canLoadMore = threshold < cards.length;
 
+  let nextChange = Infinity;
+  for (const card of filtered) {
+    if (card.type !== ContentType.HOMEWORK) continue;
+    const remaining = card.date.getTime() - now;
+    // The rounded-down day count changes just after each whole-day boundary.
+    if (remaining >= 0) nextChange = Math.min(nextChange, now + (remaining % DAY) + 1);
+  }
+  useEffect(() => {
+    if (nextChange === Infinity) return;
+    const timer = window.setTimeout(() => setNow(Date.now()), nextChange - Date.now());
+    return () => window.clearTimeout(timer);
+  }, [nextChange]);
+
   return (
     <div
       className={styles.card_list}
       onScroll={(ev) => {
         const self = ev.target as HTMLDivElement;
-        setOnTop(self.scrollTop === 0);
-
         if (!canLoadMore) return;
         const bottomLine = self.scrollTop + self.clientHeight;
         if (bottomLine + 180 > self.scrollHeight) {
@@ -71,7 +80,7 @@ const CardList = () => {
           >
             <ListItemButton
               onClick={() => {
-                dispatch(downloadAllUnreadFiles(cards));
+                void dispatch(downloadAllUnreadFiles(cards));
               }}
             >
               <ListItemText sx={{ textAlign: 'center' }}>
@@ -82,7 +91,11 @@ const CardList = () => {
         )}
 
         {filtered.map((c) => (
-          <ContentCard key={`${c.type}-${c.id}`} type={c.type} id={c.id} />
+          <ContentCard
+            key={`${c.type}-${c.id}`}
+            content={c}
+            diffDays={Math.floor((c.date.getTime() - now) / DAY)}
+          />
         ))}
 
         {filtered.length === 0 && (

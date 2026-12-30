@@ -7,8 +7,8 @@ import { createRoot } from 'react-dom/client';
 import { theme } from './theme';
 import './i18n';
 
-import styles from './css/doc.module.css';
 import About from './pages/doc/about';
+import styles from './css/doc.module.css';
 
 const root = createRoot(document.querySelector('#main')!);
 root.render(

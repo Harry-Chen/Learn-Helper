@@ -44,7 +44,7 @@ const NewSemesterDialog = () => {
             dispatch(toggleNewSemesterDialog(false));
             dispatch(syncSemester());
             dispatch(setCardFilter({}));
-            dispatch(refresh());
+            void dispatch(refresh());
           }}
         >
           <Trans>是</Trans>
@@ -54,7 +54,7 @@ const NewSemesterDialog = () => {
           onClick={() => {
             dispatch(toggleNewSemesterDialog(false));
             dispatch(toggleIgnoreWrongSemester(true));
-            dispatch(refresh());
+            void dispatch(refresh());
           }}
         >
           <Trans>否</Trans>
@@ -64,7 +64,7 @@ const NewSemesterDialog = () => {
           onClick={() => {
             dispatch(toggleNewSemesterDialog(false));
             dispatch(insistSemester(true));
-            dispatch(refresh());
+            void dispatch(refresh());
           }}
         >
           <Trans>不再询问</Trans>

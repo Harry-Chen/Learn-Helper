@@ -12,4 +12,4 @@ async function checkDuplicate() {
         return;
       }
 }
-checkDuplicate();
+checkDuplicate().catch(console.error);

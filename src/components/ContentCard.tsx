@@ -26,23 +26,16 @@ import IconTrashCan from '~icons/fa6-solid/trash-can';
 import IconUpload from '~icons/fa6-solid/upload';
 
 import { COURSE_MAIN_FUNC } from '../constants/ui';
-import styles from '../css/card.module.css';
 import { toggleIgnoreState, toggleReadState, toggleStarState } from '../redux/actions';
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import type { SupportedContentType } from '../types/data';
+import { useAppDispatch } from '../redux/hooks';
+import type { ContentInfo } from '../types/data';
 import { formatDate, formatHomeworkGradeLevel } from '../utils/format';
+import styles from '../css/card.module.css';
 
-interface ContentCardProps {
-  type: SupportedContentType;
-  id: string;
-}
-
-const ContentCard = ({ type, id }: ContentCardProps) => {
+const ContentCard = ({ content, diffDays }: { content: ContentInfo; diffDays: number }) => {
   const { _ } = useLingui();
   const dispatch = useAppDispatch();
   const [_location, navigate] = useLocation();
-
-  const content = useAppSelector((state) => state.data[`${type}Map`][id]);
 
   const onTitleClick = () => {
     switch (content.type) {
@@ -61,8 +54,6 @@ const ContentCard = ({ type, id }: ContentCardProps) => {
     // mark card as read
     dispatch(toggleReadState({ type: content.type, id: content.id, state: true }));
   };
-
-  const diffDays = Math.floor((content.date.getTime() - Date.now()) / (1000 * 3600 * 24));
 
   return (
     <Card className={styles.detail_card}>
@@ -122,13 +113,11 @@ const ContentCard = ({ type, id }: ContentCardProps) => {
               {content.type === ContentType.HOMEWORK
                 ? ` · ${content.submitted ? t`已提交` : t`未提交`} · ${
                     content.graded
-                      ? (
-                          content.grade
-                            ? content.gradeLevel
-                              ? _(formatHomeworkGradeLevel(content.gradeLevel))
-                              : t`${content.grade}分`
-                            : t`无评分`
-                        ) + t`（${content.graderName ?? ''}）`
+                      ? (content.grade
+                          ? content.gradeLevel
+                            ? _(formatHomeworkGradeLevel(content.gradeLevel))
+                            : t`${content.grade}分`
+                          : t`无评分`) + t`（${content.graderName ?? ''}）`
                       : t`未批阅`
                   }`
                 : content.type === ContentType.NOTIFICATION || content.type === ContentType.FILE
@@ -155,9 +144,10 @@ const ContentCard = ({ type, id }: ContentCardProps) => {
           <Tooltip title={content.starred ? t`取消星标` : t`加星标`}>
             <IconButton
               color="primary"
-              className={classnames(styles.card_action_button, {
-                [styles.card_starred]: content.starred,
-              })}
+              className={classnames(
+                styles.card_action_button,
+                content.starred && styles.card_starred,
+              )}
               component="div"
               onClick={(ev) => {
                 dispatch(

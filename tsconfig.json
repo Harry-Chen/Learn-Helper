@@ -2,10 +2,7 @@
   "extends": "./.wxt/tsconfig.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
-    "noImplicitThis": true,
-    "verbatimModuleSyntax": true,
-    "strictNullChecks": true
+    "types": ["mdx", "node"],
+    "experimentalDecorators": true
   }
 }

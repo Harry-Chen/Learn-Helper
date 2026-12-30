@@ -24,7 +24,7 @@ const ClearDataDialog = () => {
           onClick={() => {
             dispatch(toggleClearDataDialog(false));
             dispatch(clearAllData());
-            dispatch(refresh());
+            void dispatch(refresh());
           }}
         >
           <Trans>是</Trans>

@@ -11,7 +11,6 @@ import {
   Select,
 } from '@mui/material';
 import { useId, useState } from 'react';
-import styles from '../../css/main.module.css';
 import {
   insistSemester,
   refresh,
@@ -23,6 +22,7 @@ import {
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { selectSemesters } from '../../redux/selectors';
 import { formatSemesterId, semesterFromId } from '../../utils/format';
+import styles from '../../css/main.module.css';
 
 const ChangeSemesterDialog = () => {
   const dispatch = useAppDispatch();
@@ -80,7 +80,7 @@ const ChangeSemesterDialog = () => {
               dispatch(insistSemester(false));
               dispatch(toggleIgnoreWrongSemester(true));
               dispatch(setCardFilter({}));
-              dispatch(refresh());
+              void dispatch(refresh());
             }
             dispatch(toggleChangeSemesterDialog(false));
           }}

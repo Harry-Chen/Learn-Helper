@@ -7,19 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') }}
     steps:
-      - uses: actions/checkout@v5
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-          cache: 'pnpm'
-      - name: Install dependencies
-        run: pnpm install
+          runtime: node@lts
+          cache: true
+          require-lockfile: true
+      - name: Lint
+        run: pnpm run lint
+      - name: Check format
+        run: pnpm run fmt:check
       - name: Build Chrome version
         run: pnpm zip:chrome
       - name: Upload Chrome version
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chrome
           path: |
@@ -28,14 +29,14 @@ jobs:
       - name: Build Firefox version
         run: pnpm zip:firefox
       - name: Upload Firefox version
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: firefox
           path: |
             dist/firefox-mv3/
             stats.html
       - name: Upload Zip files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: zip-files
           path: |

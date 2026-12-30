@@ -17,10 +17,10 @@ import IconBook from '~icons/fa6-solid/book';
 import IconInbox from '~icons/fa6-solid/inbox';
 
 import { COURSE_FUNC_LIST } from '../constants/ui';
-import styles from '../css/list.module.css';
 import { refreshCardList, setCardFilter } from '../redux/actions';
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
 import { selectCourseList } from '../redux/selectors';
+import styles from '../css/list.module.css';
 
 const CourseList = () => {
   const { _ } = useLingui();
