@@ -17,7 +17,7 @@ import { STORAGE_KEY_REDUX, STORAGE_KEY_REDUX_LEGACY, STORAGE_KEY_VERSION } from
 import type { ContentInfo, FileInfo } from '../types/data';
 import { getStoredCredential, storeCredential } from '../utils/auth';
 import { initiateFileDownload } from '../utils/download';
-import { getFinger } from '../utils/finger';
+import { clearStoredFinger, getFinger } from '../utils/finger';
 import { formatError } from '../utils/format';
 import { dataSlice } from './reducers/data';
 import { helperSlice } from './reducers/helper';
@@ -88,9 +88,13 @@ export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
   });
 
   try {
-    const finger = await getFinger();
-    await Promise.race([helper.login(username, password, finger), timeout]);
+    const { fingerPrint, fingerGenPrint, fingerGenPrint3 } = await getFinger();
+    await Promise.race([
+      helper.login(username, password, fingerPrint, fingerGenPrint, fingerGenPrint3),
+      timeout,
+    ]);
   } catch (e) {
+    await clearStoredFinger();
     if (credential) {
       enqueueSnackbar(t`登录失败：${formatError(e)}`, { variant: 'error' });
     } else {
@@ -145,8 +149,21 @@ export const refresh = (): AppThunk<Promise<void>> => async (dispatch, getState)
   try {
     // login on every refresh (if stored)
     const credential = await getStoredCredential();
-    const finger = await getFinger();
-    credential && (await helper.login(credential.username, credential.password, finger));
+    const { fingerPrint, fingerGenPrint, fingerGenPrint3 } = await getFinger();
+    if (credential) {
+      try {
+        await helper.login(
+          credential.username,
+          credential.password,
+          fingerPrint,
+          fingerGenPrint,
+          fingerGenPrint3,
+        );
+      } catch (e) {
+        await clearStoredFinger();
+        throw e;
+      }
+    }
     dispatch(loggedIn());
 
     const semesters = await helper.getSemesterIdList();
