@@ -14,730 +14,729 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {0}: unreadFileCount?.toString()
-#: src/components/CardList.tsx:87
+#: src/components/CardList.tsx
 msgid "下载所有未读文件（共 {0} 个）"
 msgstr "Download all unread files ({0} total)"
 
-#: src/components/CardList.tsx:104
+#: src/components/CardList.tsx
 msgid "这里什么也没有"
 msgstr "Nothing here"
 
-#: src/components/CardList.tsx:113
+#: src/components/CardList.tsx
 msgid "加载更多"
 msgstr "Load more"
 
-#: src/components/ContentCard.tsx:114
+#: src/components/ContentCard.tsx
 msgid "已提交"
 msgstr "Submitted"
 
-#: src/components/ContentCard.tsx:114
+#: src/components/ContentCard.tsx
 msgid "未提交"
 msgstr "Unsubmitted"
 
 #. placeholder {0}: content.grade
-#: src/components/ContentCard.tsx:119
+#: src/components/ContentCard.tsx
 msgid "{0}分"
 msgstr "{0}"
 
-#: src/components/ContentCard.tsx:120
-#: src/components/ContentDetail.tsx:166
+#: src/components/ContentCard.tsx
+#: src/components/ContentDetail.tsx
 msgid "无评分"
 msgstr "No grade"
 
 #. placeholder {0}: content.graderName ?? ''
-#: src/components/ContentCard.tsx:120
+#: src/components/ContentCard.tsx
 msgid "（{0}）"
 msgstr "({0})"
 
-#: src/components/ContentCard.tsx:121
+#: src/components/ContentCard.tsx
 msgid "未批阅"
 msgstr "Not graded"
 
-#: src/components/ContentCard.tsx:124
+#: src/components/ContentCard.tsx
 msgid "重要"
 msgstr "Important"
 
 #. placeholder {0}: content.publisher
-#: src/components/ContentCard.tsx:126
+#: src/components/ContentCard.tsx
 msgid "发布者:{0}"
 msgstr "Publisher:{0}"
 
 #. placeholder {0}: content.replyCount
-#: src/components/ContentCard.tsx:133
+#: src/components/ContentCard.tsx
 msgid "回复:{0}"
 msgstr "Replies:{0}"
 
 #. placeholder {0}: content.lastReplierName
-#: src/components/ContentCard.tsx:135
+#: src/components/ContentCard.tsx
 msgid "最后回复:{0}"
 msgstr "Latest replier:{0}"
 
-#: src/components/ContentCard.tsx:144
+#: src/components/ContentCard.tsx
 msgid "取消星标"
 msgstr "Unstar"
 
-#: src/components/ContentCard.tsx:144
+#: src/components/ContentCard.tsx
 msgid "加星标"
 msgstr "Star"
 
-#: src/components/ContentCard.tsx:164
+#: src/components/ContentCard.tsx
 msgid "标记为未读"
 msgstr "Mark as unread"
 
-#: src/components/ContentCard.tsx:164
+#: src/components/ContentCard.tsx
 msgid "标记为已读"
 msgstr "Mark as read"
 
-#: src/components/ContentCard.tsx:181
+#: src/components/ContentCard.tsx
 msgid "取消忽略此项"
 msgstr "Unignore"
 
-#: src/components/ContentCard.tsx:181
+#: src/components/ContentCard.tsx
 msgid "忽略此项"
 msgstr "Ignore"
 
-#: src/components/ContentCard.tsx:203
+#: src/components/ContentCard.tsx
 msgid "提交作业"
 msgstr "Submit homework"
 
-#: src/components/ContentCard.tsx:220
+#: src/components/ContentCard.tsx
 msgid "下载文件"
 msgstr "Download file"
 
 #. placeholder {0}: content.attachment.name
-#: src/components/ContentCard.tsx:236
+#: src/components/ContentCard.tsx
 msgid "附件：{0}"
 msgstr "Attachment: {0}"
 
 #. placeholder {0}: file.name
 #. placeholder {1}: file.size
-#: src/components/ContentDetail.tsx:89
+#: src/components/ContentDetail.tsx
 msgid "{0}（{1}）"
 msgstr "{0} ({1})"
 
-#: src/components/ContentDetail.tsx:97
+#: src/components/ContentDetail.tsx
 msgid "在新窗口打开"
 msgstr "Open in new window"
 
-#: src/components/ContentDetail.tsx:114
+#: src/components/ContentDetail.tsx
 msgid "上传时间："
 msgstr "Uploaded at:"
 
-#: src/components/ContentDetail.tsx:115
+#: src/components/ContentDetail.tsx
 msgid "访问量："
 msgstr "Views:"
 
-#: src/components/ContentDetail.tsx:116
+#: src/components/ContentDetail.tsx
 msgid "下载量："
 msgstr "Downloads:"
 
-#: src/components/ContentDetail.tsx:117
+#: src/components/ContentDetail.tsx
 msgid "文件大小："
 msgstr "File size:"
 
-#: src/components/ContentDetail.tsx:118
+#: src/components/ContentDetail.tsx
 msgid "文件类型："
 msgstr "File type:"
 
-#: src/components/ContentDetail.tsx:119
+#: src/components/ContentDetail.tsx
 msgid "文件分类："
 msgstr "File category:"
 
-#: src/components/ContentDetail.tsx:121
+#: src/components/ContentDetail.tsx
 msgid "文件下载："
 msgstr "File download:"
 
-#: src/components/ContentDetail.tsx:122
+#: src/components/ContentDetail.tsx
 msgid "文件预览："
 msgstr "File preview:"
 
-#: src/components/ContentDetail.tsx:136
+#: src/components/ContentDetail.tsx
 msgid "截止时间："
 msgstr "Deadline:"
 
-#: src/components/ContentDetail.tsx:138
+#: src/components/ContentDetail.tsx
 msgid "补交截止时间："
 msgstr "Late submission deadline:"
 
-#: src/components/ContentDetail.tsx:140
+#: src/components/ContentDetail.tsx
 msgid "完成方式："
 msgstr "Completion type:"
 
-#: src/components/ContentDetail.tsx:143
+#: src/components/ContentDetail.tsx
 msgid "提交方式："
 msgstr "Submission type:"
 
-#: src/components/ContentDetail.tsx:147
+#: src/components/ContentDetail.tsx
 msgid "补交时间："
 msgstr "Submitted late at:"
 
-#: src/components/ContentDetail.tsx:147
+#: src/components/ContentDetail.tsx
 msgid "提交时间："
 msgstr "Submitted at:"
 
-#: src/components/ContentDetail.tsx:151
+#: src/components/ContentDetail.tsx
 msgid "提交内容："
 msgstr "Submission content:"
 
-#: src/components/ContentDetail.tsx:154
+#: src/components/ContentDetail.tsx
 msgid "提交附件："
 msgstr "Submission attachment:"
 
-#: src/components/ContentDetail.tsx:155
+#: src/components/ContentDetail.tsx
 msgid "提交附件预览："
 msgstr "Submission attachment preview:"
 
-#: src/components/ContentDetail.tsx:161
+#: src/components/ContentDetail.tsx
 msgid "评阅时间："
 msgstr "Reviewed at:"
 
-#: src/components/ContentDetail.tsx:162
+#: src/components/ContentDetail.tsx
 msgid "评阅者："
 msgstr "Reviewer:"
 
-#: src/components/ContentDetail.tsx:163
+#: src/components/ContentDetail.tsx
 msgid "成绩："
 msgstr "Grade:"
 
-#: src/components/ContentDetail.tsx:168
+#: src/components/ContentDetail.tsx
 msgid "评阅内容："
 msgstr "Review content:"
 
-#: src/components/ContentDetail.tsx:171
+#: src/components/ContentDetail.tsx
 msgid "评阅附件："
 msgstr "Review attachment:"
 
-#: src/components/ContentDetail.tsx:172
+#: src/components/ContentDetail.tsx
 msgid "评阅附件预览："
 msgstr "Review attachment preview:"
 
-#: src/components/ContentDetail.tsx:178
+#: src/components/ContentDetail.tsx
 msgid "答案内容："
 msgstr "Answer content:"
 
-#: src/components/ContentDetail.tsx:181
+#: src/components/ContentDetail.tsx
 msgid "答案附件："
 msgstr "Answer attachment:"
 
-#: src/components/ContentDetail.tsx:182
+#: src/components/ContentDetail.tsx
 msgid "答案附件预览："
 msgstr "Answer attachment preview:"
 
-#: src/components/ContentDetail.tsx:188
+#: src/components/ContentDetail.tsx
 msgid "作业附件："
 msgstr "Homework attachment:"
 
-#: src/components/ContentDetail.tsx:189
+#: src/components/ContentDetail.tsx
 msgid "作业附件预览："
 msgstr "Homework attachment preview:"
 
-#: src/components/ContentDetail.tsx:193
+#: src/components/ContentDetail.tsx
 msgid "作业详情："
 msgstr "Homework detail:"
 
-#: src/components/ContentDetail.tsx:195
+#: src/components/ContentDetail.tsx
 msgid "在本窗口打开"
 msgstr "Open in current window"
 
-#: src/components/ContentDetail.tsx:204
+#: src/components/ContentDetail.tsx
 msgid "发布时间："
 msgstr "Published at:"
 
-#: src/components/ContentDetail.tsx:206
+#: src/components/ContentDetail.tsx
 msgid "过期时间："
 msgstr "Expired at:"
 
-#: src/components/ContentDetail.tsx:208
+#: src/components/ContentDetail.tsx
 msgid "发布人："
 msgstr "Publisher:"
 
-#: src/components/ContentDetail.tsx:209
+#: src/components/ContentDetail.tsx
 msgid "重要性："
 msgstr "Severity:"
 
-#: src/components/ContentDetail.tsx:210
+#: src/components/ContentDetail.tsx
 msgid "高"
 msgstr "High"
 
-#: src/components/ContentDetail.tsx:210
+#: src/components/ContentDetail.tsx
 msgid "普通"
 msgstr "Normal"
 
-#: src/components/ContentDetail.tsx:214
+#: src/components/ContentDetail.tsx
 msgid "公告附件："
 msgstr "Notice attachment"
 
-#: src/components/ContentDetail.tsx:215
+#: src/components/ContentDetail.tsx
 msgid "公告附件预览："
 msgstr "Notice attachment preview"
 
-#: src/components/ContentDetail.tsx:233
+#: src/components/ContentDetail.tsx
 msgid "详情为空"
 msgstr "Detail is empty"
 
-#: src/components/ContentDetail.tsx:247
+#: src/components/ContentDetail.tsx
 msgid "课程名称："
 msgstr "Course name:"
 
 #. placeholder {0}: fileToPreview!.size
-#: src/components/ContentDetail.tsx:260
+#: src/components/ContentDetail.tsx
 msgid "加载预览（{0}）"
 msgstr "Load preview ({0})"
 
-#: src/components/CourseList.tsx:41
+#: src/components/CourseList.tsx
 msgid "本学期课程"
 msgstr "Courses for this semester"
 
-#: src/components/CourseList.tsx:48
+#: src/components/CourseList.tsx
 msgid "这里什么也没有，快去选点课吧！"
 msgstr "Nothing here, pick some courses!"
 
-#: src/components/SettingList.tsx:25
+#: src/components/SettingList.tsx
 msgid "设置"
 msgstr "Settings"
 
-#: src/components/SummaryList.tsx:44
+#: src/components/SummaryList.tsx
 msgid "项目汇总"
 msgstr "Summary"
 
-#: src/components/dialogs/ChangeSemesterDialog.tsx:44
-#: src/constants/ui.tsx:168
+#: src/components/dialogs/ChangeSemesterDialog.tsx
+#: src/constants/ui.tsx
 msgid "切换学期"
 msgstr "Switch semester"
 
 #. placeholder {0}: formatSemesterId(semester)
 #. placeholder {1}: formatSemesterId(currentWebSemester)
-#: src/components/dialogs/ChangeSemesterDialog.tsx:48
+#: src/components/dialogs/ChangeSemesterDialog.tsx
 msgid "切换学期将导致所有配置（隐藏）和状态（已读、星标）丢失，请三思！<0/>当前 Learn Helper 学期：{0}<1/>当前网络学堂学期（注册中心控制）：{1}"
 msgstr "Switching semesters will result in loss of all configuration (hidden) and status (read, starred), think twice!<0/>Current semester of Learn Helper: {0}<1/>Current semester of Web Learning (controlled by Registration Center): {1}"
 
-#: src/components/dialogs/ChangeSemesterDialog.tsx:58
+#: src/components/dialogs/ChangeSemesterDialog.tsx
 msgid "选择学期"
 msgstr "Select semester"
 
-#: src/components/dialogs/ChangeSemesterDialog.tsx:88
+#: src/components/dialogs/ChangeSemesterDialog.tsx
 msgid "确定"
 msgstr "Ok"
 
-#: src/components/dialogs/ChangeSemesterDialog.tsx:91
-#: src/components/dialogs/LogoutDialog.tsx:49
+#: src/components/dialogs/ChangeSemesterDialog.tsx
+#: src/components/dialogs/LogoutDialog.tsx
 msgid "取消"
 msgstr "Cancel"
 
-#: src/components/dialogs/ClearDataDialog.tsx:16
+#: src/components/dialogs/ClearDataDialog.tsx
 msgid "清除所有缓存"
 msgstr "Clear data"
 
-#: src/components/dialogs/ClearDataDialog.tsx:19
+#: src/components/dialogs/ClearDataDialog.tsx
 msgid "确认要清除吗？所有缓存的数据和已读状态将会被清除。"
 msgstr "Are you sure to clear? All cached data will be cleared and read status will be reset."
 
-#: src/components/dialogs/ClearDataDialog.tsx:30
-#: src/components/dialogs/NewSemesterDialog.tsx:50
+#: src/components/dialogs/ClearDataDialog.tsx
+#: src/components/dialogs/NewSemesterDialog.tsx
 msgid "是"
 msgstr "Yes"
 
-#: src/components/dialogs/ClearDataDialog.tsx:33
-#: src/components/dialogs/NewSemesterDialog.tsx:60
+#: src/components/dialogs/ClearDataDialog.tsx
+#: src/components/dialogs/NewSemesterDialog.tsx
 msgid "否"
 msgstr "No"
 
-#: src/components/dialogs/LoginDialog.tsx:28
+#: src/components/dialogs/LoginDialog.tsx
 msgid "登录网络学堂"
 msgstr "Log in to Web Learning"
 
-#: src/components/dialogs/LoginDialog.tsx:32
+#: src/components/dialogs/LoginDialog.tsx
 msgid "您需要登录网络学堂才能使用本插件的功能。<0/><1/>请注意：本插件默认不会保存您的凭据；您需要在登录页面手动选择启用自动登录功能。<2/>如果您选择启用自动登录功能，则本插件会将您的凭据保存在<3>本地</3>。<4/>我们对凭据进行了简单的加密，但并不能完全防止其被第三方读取。在长时间不使用或者出借计算机时，请务必退出登录，以免您的凭据被泄露。<5/><6/>如果您选择登录，则视为您已经阅读并同意<7>此页面</7>中的所有内容。否则，请立刻停止使用并从浏览器中卸载本插件。"
 msgstr "Please login to Web Learning to use this extension.<0/><1/>Note that this plugin does not save your credentials by default; you need to manually choose to enable automatic login on the login page.<2/>If you choose to enable automatic login, the plugin will save your credentials <3>locally</3>.<4/>We simply encrypt the credentials, but that doesn't completely prevent them from being read by third parties. When not using the computer for a long time or lending it out, please be sure to log out to prevent your credentials from being leaked.<5/><6/>If you choose to log in, you are deemed to have read and agree to all the contents of <7>this page</7>. Otherwise, please stop using it immediately and uninstall this extension from your browser."
 
-#: src/components/dialogs/LoginDialog.tsx:60
+#: src/components/dialogs/LoginDialog.tsx
 msgid "跳转到网络学堂登录页面"
 msgstr "Go to Web Learning login page"
 
-#: src/components/dialogs/LoginDialog.tsx:78
+#: src/components/dialogs/LoginDialog.tsx
 msgid "刷新登录状态"
 msgstr "Refresh login status"
 
-#: src/components/dialogs/LoginDialog.tsx:87
+#: src/components/dialogs/LoginDialog.tsx
 msgid "离线查看"
 msgstr "View offline"
 
-#: src/components/dialogs/LogoutDialog.tsx:26
-#: src/constants/ui.tsx:182
+#: src/components/dialogs/LogoutDialog.tsx
+#: src/constants/ui.tsx
 msgid "退出登录"
 msgstr "Logout"
 
-#: src/components/dialogs/LogoutDialog.tsx:29
+#: src/components/dialogs/LogoutDialog.tsx
 msgid "您确认要退出登录吗？"
 msgstr "Are you sure to log out?"
 
-#: src/components/dialogs/LogoutDialog.tsx:33
+#: src/components/dialogs/LogoutDialog.tsx
 msgid "一并登出用户电子身份服务系统（统一登录）"
 msgstr "Also logout from Electronic ID Service System"
 
-#: src/components/dialogs/LogoutDialog.tsx:46
+#: src/components/dialogs/LogoutDialog.tsx
 msgid "退出"
 msgstr "Logout"
 
-#: src/components/dialogs/NewSemesterDialog.tsx:25
+#: src/components/dialogs/NewSemesterDialog.tsx
 msgid "检测到新学期"
 msgstr "New semester"
 
 #. placeholder {0}: formatSemester(semester)
 #. placeholder {1}: formatSemester(fetchedSemester)
-#: src/components/dialogs/NewSemesterDialog.tsx:28
+#: src/components/dialogs/NewSemesterDialog.tsx
 msgid "当前 Learn Helper 学期：{0}<0/>当前网络学堂学期：{1}<1/>是否要进行学期切换（本学期已读、星标等状态将会被清空）？<2/>如果选择“否”，则在下一次打开 Learn Helper 前都将保持当前学期。<3/>如果选择“不再询问”，则需要手动进行学期切换。"
 msgstr "Current Learn Helper semester: {0}<0/>Current Web Learning semester: {1}<1/>Do you want to switch semesters? The status of read, star, etc. in this semester will be cleared!<2/>If you select No, you will be asked again the next time you open Learn Helper.<3/>If you choose \"Don't ask again\", you will need to switch semester manually."
 
-#: src/components/dialogs/NewSemesterDialog.tsx:70
+#: src/components/dialogs/NewSemesterDialog.tsx
 msgid "不再询问"
 msgstr "Don't ask again"
 
-#: src/constants/ui.tsx:31
+#: src/constants/ui.tsx
 msgid "主页"
 msgstr "Homepage"
 
-#: src/constants/ui.tsx:32
+#: src/constants/ui.tsx
 msgid "所有公告"
 msgstr "All notices"
 
-#: src/constants/ui.tsx:33
+#: src/constants/ui.tsx
 msgid "所有文件"
 msgstr "All files"
 
-#: src/constants/ui.tsx:34
+#: src/constants/ui.tsx
 msgid "所有作业"
 msgstr "All homeworks"
 
-#: src/constants/ui.tsx:35
+#: src/constants/ui.tsx
 msgid "所有讨论"
 msgstr "All discussions"
 
-#: src/constants/ui.tsx:36
+#: src/constants/ui.tsx
 msgid "所有答疑"
 msgstr "All Qs&As"
 
-#: src/constants/ui.tsx:37
+#: src/constants/ui.tsx
 msgid "所有忽略"
 msgstr "All ignored"
 
-#: src/constants/ui.tsx:41
+#: src/constants/ui.tsx
 msgid "课程综合"
 msgstr "Course summary"
 
-#: src/constants/ui.tsx:42
+#: src/constants/ui.tsx
 msgid "课程公告"
 msgstr "Course notices"
 
-#: src/constants/ui.tsx:43
+#: src/constants/ui.tsx
 msgid "课程文件"
 msgstr "Course files"
 
-#: src/constants/ui.tsx:44
+#: src/constants/ui.tsx
 msgid "课程作业"
 msgstr "Course homeworks"
 
-#: src/constants/ui.tsx:45
+#: src/constants/ui.tsx
 msgid "课程讨论"
 msgstr "Course discussions"
 
-#: src/constants/ui.tsx:46
+#: src/constants/ui.tsx
 msgid "课程答疑"
 msgstr "Course Qs&As"
 
-#: src/constants/ui.tsx:47
+#: src/constants/ui.tsx
 msgid "课程主页"
 msgstr "Course homepage"
 
-#: src/constants/ui.tsx:54
+#: src/constants/ui.tsx
 msgid "公告"
 msgstr "Notice"
 
-#: src/constants/ui.tsx:59
+#: src/constants/ui.tsx
 msgid "文件"
 msgstr "File"
 
-#: src/constants/ui.tsx:64
+#: src/constants/ui.tsx
 msgid "作业"
 msgstr "Homework"
 
-#: src/constants/ui.tsx:69
+#: src/constants/ui.tsx
 msgid "讨论"
 msgstr "Discussion"
 
-#: src/constants/ui.tsx:74
+#: src/constants/ui.tsx
 msgid "答疑"
 msgstr "Q&A"
 
-#: src/constants/ui.tsx:147
-#: src/pages/settings.tsx:28
+#: src/constants/ui.tsx
+#: src/pages/settings.tsx
 msgid "管理隐藏项"
 msgstr "Manage ignored items"
 
-#: src/constants/ui.tsx:154
+#: src/constants/ui.tsx
 msgid "全部标记已读"
 msgstr "Mark all as read"
 
-#: src/constants/ui.tsx:161
+#: src/constants/ui.tsx
 msgid "手动刷新"
 msgstr "Refresh"
 
-#: src/constants/ui.tsx:175
+#: src/constants/ui.tsx
 msgid "清空缓存"
 msgstr "Clear data"
 
-#: src/pages/_app.tsx:126
+#: src/pages/_app.tsx
 msgid "跟随系统"
 msgstr "System"
 
-#: src/pages/_app.tsx:134
+#: src/pages/_app.tsx
 msgid "亮"
 msgstr "Light"
 
-#: src/pages/_app.tsx:142
+#: src/pages/_app.tsx
 msgid "暗"
 msgstr "Dark"
 
-#: src/pages/_app.tsx:218
+#: src/pages/_app.tsx
 msgid "非网络学堂当前学期"
 msgstr "Not current semester of Web Learning"
 
-#: src/pages/_app.tsx:252
+#: src/pages/_app.tsx
 msgid "筛选"
 msgstr "Filter"
 
-#: src/pages/_app.tsx:295
+#: src/pages/_app.tsx
 msgid "哎呀，出错了！"
 msgstr "Oops, something went wrong!"
 
-#: src/pages/_app.tsx:299
+#: src/pages/_app.tsx
 msgid "发生了不可恢复的错误，请尝试刷新页面。如果错误继续出现，请清除数据重新来过。"
 msgstr "An unrecoverable error has occurred, please try refreshing the page. If the error recurs, please clear the data and try again."
 
-#: src/pages/_app.tsx:309
+#: src/pages/_app.tsx
 msgid "刷新"
 msgstr "Refresh"
 
-#: src/pages/_app.tsx:317
+#: src/pages/_app.tsx
 msgid "清除数据"
 msgstr "Clear data"
 
-#: src/pages/_app.tsx:321
+#: src/pages/_app.tsx
 msgid "请将下面的错误信息发送给开发者，以协助解决问题，感谢支持！"
 msgstr "Please send the error message below to the developer to help solve the problem. Thanks for your support!"
 
-#: src/pages/_app.tsx:325
+#: src/pages/_app.tsx
 msgid "错误信息："
 msgstr "Error message: "
 
-#: src/pages/_app.tsx:330
+#: src/pages/_app.tsx
 msgid "错误组件："
 msgstr "Error component: "
 
-#: src/pages/_app.tsx:331
+#: src/pages/_app.tsx
 msgid "无此信息"
 msgstr "no information"
 
-#: src/pages/doc/_doc.tsx:18
+#: src/pages/doc/_doc.tsx
 msgid "返回"
 msgstr "Back"
 
-#: src/pages/settings.tsx:31
+#: src/pages/settings.tsx
 msgid "此处的更改在下一次刷新时生效，并且只在汇总功能中起作用。<0/>如果您重新启用一个隐藏的项目，原本的项目属性（是否已读、加星标）不会发生变化。"
 msgstr "This only works for summaries, and changes will take effect on the next refresh.<0/>If you unhide a hidden item, the original item properties (read, starred) will not change."
 
-#: src/pages/settings.tsx:43
+#: src/pages/settings.tsx
 msgid "课程名称"
 msgstr "Course name"
 
-#: src/pages/settings.tsx:87
+#: src/pages/settings.tsx
 msgid "重置"
 msgstr "Reset"
 
-#: src/pages/welcome.tsx:19
+#: src/pages/welcome.tsx
 msgid "使用手册"
 msgstr "Manual"
 
-#: src/pages/welcome.tsx:23
+#: src/pages/welcome.tsx
 msgid "关于我们"
 msgstr "About"
 
-#: src/pages/welcome.tsx:27
+#: src/pages/welcome.tsx
 msgid "更新记录"
 msgstr "Changelog"
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:91
+#: src/redux/actions.ts
 msgid "登录失败：{0}"
 msgstr "Failed to login: {0}"
 
-#: src/redux/actions.ts:93
+#: src/redux/actions.ts
 msgid "未找到已保存的凭据，请前往网络学堂登录页面手动登录"
 msgstr "No saved credentials found, please go to the Web Learning login page to log in manually."
 
-#: src/redux/actions.ts:103
+#: src/redux/actions.ts
 msgid "登录成功"
 msgstr "Login successfully"
 
-#: src/redux/actions.ts:114
+#: src/redux/actions.ts
 msgid "离上次成功刷新不足15分钟，若需要可手动刷新"
 msgstr "Refresh skipped because the last successful refresh was less than 15 minutes ago. Refresh manually if necessary."
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:176
+#: src/redux/actions.ts
 msgid "刷新失败：{0}"
 msgstr "Failed to refresh: {0}"
 
-#: src/redux/actions.ts:242
+#: src/redux/actions.ts
 msgid "更新成功"
 msgstr "Update successfully"
 
-#: src/redux/actions.ts:244
+#: src/redux/actions.ts
 msgid "部分内容更新失败"
 msgstr "Update failed for partial content"
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:261
+#: src/redux/actions.ts
 msgid "设置网络学堂语言失败：{0}"
 msgstr "Failed to set language of Web Learning: {0}"
 
-#: src/redux/actions.ts:348
+#: src/redux/actions.ts
 msgid "登录已过期，请刷新后重试"
 msgstr "Login has expired, please refresh and try again."
 
-#: src/redux/actions.ts:386
+#: src/redux/actions.ts
 msgid "升级成功，所有本地数据已经被清除"
 msgstr "Upgrade successfully and all local data is cleared"
 
-#: src/redux/actions.ts:398
+#: src/redux/actions.ts
 msgid "升级成功，所有本地数据（除配置）已经被清除"
 msgstr "Upgrade successfully and all local data (except configuration) is cleared"
 
-#: src/redux/actions.ts:440
+#: src/redux/actions.ts
 msgid "升级成功，数据没有受到影响"
 msgstr "Upgrade successfully and local data is kept"
 
-#: src/redux/actions.ts:445
+#: src/redux/actions.ts
 msgid "迁移失败，已清除全部数据"
 msgstr "Migration failed, all data has been cleared"
 
-#: src/redux/actions.ts:448
+#: src/redux/actions.ts
 msgid "加载数据失败，已清除数据"
 msgstr "Failed to load data, data has been cleared"
 
-#: src/redux/selectors.ts:84
+#: src/redux/selectors.ts
 msgid "加载中..."
 msgstr "Loading..."
 
-#: src/utils/format.ts:19
+#: src/utils/format.ts
 msgid "秋季学期"
 msgstr "Fall"
 
-#: src/utils/format.ts:20
+#: src/utils/format.ts
 msgid "春季学期"
 msgstr "Spring"
 
-#: src/utils/format.ts:21
+#: src/utils/format.ts
 msgid "夏季学期"
 msgstr "Summer"
 
-#: src/utils/format.ts:79
-#: src/utils/format.ts:86
+#: src/utils/format.ts
 msgid "无"
 msgstr "None"
 
-#: src/utils/format.ts:92
+#: src/utils/format.ts
 msgid "未提供用户名或密码"
 msgstr "No username or password provided"
 
-#: src/utils/format.ts:93
+#: src/utils/format.ts
 msgid "无法从 id.tsinghua.edu.cn 获取票据"
 msgstr "Unable to fetch ticket from id.tsinghua.edu.cn"
 
-#: src/utils/format.ts:94
+#: src/utils/format.ts
 msgid "需要二次认证"
 msgstr "Two-factor authentication required"
 
-#: src/utils/format.ts:95
+#: src/utils/format.ts
 msgid "用户名或密码错误"
 msgstr "Incorrect username or password"
 
-#: src/utils/format.ts:96
+#: src/utils/format.ts
 msgid "需要验证码"
 msgstr "Captcha required"
 
-#: src/utils/format.ts:97
+#: src/utils/format.ts
 msgid "无法使用票据漫游至 learn.tsinghua.edu.cn"
 msgstr "Unable to use tickets to roam to learn.tsinghua.edu.cn"
 
-#: src/utils/format.ts:98
+#: src/utils/format.ts
 msgid "尚未登录"
 msgstr "Not logged in"
 
-#: src/utils/format.ts:99
+#: src/utils/format.ts
 msgid "功能尚未实现"
 msgstr "Feature not yet implemented"
 
-#: src/utils/format.ts:100
+#: src/utils/format.ts
 msgid "无效的 HTTP 响应"
 msgstr "Invalid HTTP response"
 
-#: src/utils/format.ts:101
+#: src/utils/format.ts
 msgid "非预期的 HTTP 响应状态"
 msgstr "Unexpected HTTP response status"
 
-#: src/utils/format.ts:102
+#: src/utils/format.ts
 msgid "操作失败"
 msgstr "Operation failed"
 
-#: src/utils/format.ts:103
+#: src/utils/format.ts
 msgid "请求超时"
 msgstr "Request timed out"
 
-#: src/utils/format.ts:104
+#: src/utils/format.ts
 msgid "未知错误"
 msgstr "Unknown error"
 
-#: src/utils/format.ts:117
+#: src/utils/format.ts
 msgid "已阅"
 msgstr "Checked"
 
-#: src/utils/format.ts:118
+#: src/utils/format.ts
 msgid "优秀"
 msgstr "Distinction"
 
-#: src/utils/format.ts:119
+#: src/utils/format.ts
 msgid "免课"
 msgstr "Exempted course"
 
-#: src/utils/format.ts:120
+#: src/utils/format.ts
 msgid "免修"
 msgstr "Exemption"
 
-#: src/utils/format.ts:121
+#: src/utils/format.ts
 msgid "通过"
 msgstr "Pass"
 
-#: src/utils/format.ts:122
+#: src/utils/format.ts
 msgid "不通过"
 msgstr "Failure"
 
-#: src/utils/format.ts:123
+#: src/utils/format.ts
 msgid "缓考"
 msgstr "Incomplete"
 
-#: src/utils/format.ts:139
+#: src/utils/format.ts
 msgid "每人独立完成一份作业"
 msgstr "Individual"
 
-#: src/utils/format.ts:140
+#: src/utils/format.ts
 msgid "每组共同完成一份作业"
 msgstr "Group"
 
-#: src/utils/format.ts:150
+#: src/utils/format.ts
 msgid "网络学堂"
 msgstr "Web-Learning"
 
-#: src/utils/format.ts:151
+#: src/utils/format.ts
 msgid "无需在网络学堂提交"
 msgstr "Offline"

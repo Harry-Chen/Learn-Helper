@@ -49,6 +49,7 @@
     "@emotion/styled": "^11.14.1",
     "@lingui/cli": "^6.13.0",
     "@lingui/conf": "^6.13.0",
+    "@lingui/format-po": "^6.13.0",
     "@lingui/vite-plugin": "^6.13.0",
     "@mdx-js/rollup": "^3.1.1",
     "@svgr/core": "^8.1.0",
