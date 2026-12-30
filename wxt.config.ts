@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { lingui } from '@lingui/vite-plugin';
 import mdx from '@mdx-js/rollup';
 import react from '@vitejs/plugin-react';
@@ -19,9 +20,17 @@ const runCmd = (cmd: string) => execSync(cmd).toString().trim();
 
 const randomSuffix = Randomstring.generate(4);
 const helperVersion = version;
-const gitVersion = runCmd('git describe --always --dirty');
-const gitBranch = runCmd('git branch --show-current').replaceAll('/', '-');
-const date = new Date();
+const buildInfoPath = 'build-info.json';
+const fromGit = existsSync('.git');
+const buildInfo = fromGit
+  ? {
+      gitVersion: runCmd('git describe --always --dirty'),
+      gitBranch: runCmd('git branch --show-current').replaceAll('/', '-'),
+      hostname: runCmd('hostname'),
+      buildTime: new Date().toLocaleString('zh-CN'),
+    }
+  : JSON.parse(readFileSync(buildInfoPath, 'utf8'));
+const { gitVersion, gitBranch } = buildInfo;
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -29,13 +38,8 @@ export default defineConfig({
     define: {
       __HELPER_VERSION__: JSON.stringify(helperVersion),
       __GIT_VERSION__: JSON.stringify(gitVersion),
-      __GIT_COMMIT_HASH__: JSON.stringify(runCmd('git rev-parse HEAD')),
-      __GIT_COMMIT_DATE__: JSON.stringify(
-        runCmd('git log -1 --date=format:"%Y/%m/%d %T" --format="%ad"'),
-      ),
-      __GIT_BRANCH__: JSON.stringify(runCmd('git rev-parse --abbrev-ref HEAD')),
-      __BUILD_HOSTNAME__: JSON.stringify(runCmd('hostname')),
-      __BUILD_TIME__: JSON.stringify(date.toLocaleString('zh-CN')),
+      __BUILD_HOSTNAME__: JSON.stringify(buildInfo.hostname),
+      __BUILD_TIME__: JSON.stringify(buildInfo.buildTime),
       __THU_LEARN_LIB_VERSION__: JSON.stringify(versionThuLearnLib),
       __MUI_VERSION__: JSON.stringify(versionMui),
       __REACT_VERSION__: JSON.stringify(versionReact),
@@ -95,6 +99,11 @@ export default defineConfig({
   }),
   analysis: {
     enabled: true,
+  },
+  hooks: {
+    'zip:sources:start'() {
+      if (fromGit) writeFileSync(buildInfoPath, JSON.stringify(buildInfo));
+    },
   },
   zip: {
     artifactTemplate: `{{name}}-{{version}}-${gitBranch}-${gitVersion}-{{browser}}.zip`,
