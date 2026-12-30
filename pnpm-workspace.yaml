@@ -2,7 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: true
 
+minimumReleaseAgeExclude:
+  - thu-learn-lib
+
 overrides:
-  entities: ^7.0.0
-  parse5: npm:fake-parse5
-  parse5-htmlparser2-tree-adapter: npm:fake-parse5
+  dom-serializer@2>entities: ^7.0.1
