@@ -376,71 +376,58 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
     ]);
 
   const result: LoadResult = {};
+  const upgrading = oldVersion !== undefined && oldVersion !== currentVersion;
 
   if (oldVersion === undefined) {
     // migrate from version < 4.0.0 or newly installed, clearing all data
     console.info('Migrating from legacy version, all data cleaned');
     await browser.storage.local.clear();
-    await browser.storage.local.set({
-      [STORAGE_KEY_VERSION]: currentVersion,
-    });
     result.navigate = 'readme';
     enqueueSnackbar(t`升级成功，所有本地数据已经被清除`, { variant: 'warning' });
-  } else if (oldVersion !== currentVersion) {
-    // for future migration
+  } else if (upgrading) {
     result.navigate = 'changelog';
-    // set stored version to current one
     console.info(`Migrating from version ${oldVersion} to ${currentVersion}`);
-    await browser.storage.local.set({
-      [STORAGE_KEY_VERSION]: currentVersion,
-    });
+  }
 
-    // migrate from < 4.5, clearing all data except credential & config
-    if (compareVersion(oldVersion, '4.5.0', '<')) {
-      dispatch(clearFetchedData());
-      enqueueSnackbar(t`升级成功，所有本地数据（除配置）已经被清除`, { variant: 'warning' });
-    } else {
-      try {
-        if (compareVersion(oldVersion, '4.6.0', '<')) {
-          const { [STORAGE_KEY_REDUX_LEGACY]: legacy } =
-            await browser.storage.local.get(STORAGE_KEY_REDUX_LEGACY);
-          if (typeof legacy !== 'string') throw new Error('Missing legacy Redux data');
-          dispatch(
-            loadData(
-              JSON.parse(JSON.parse(JSON.parse(legacy).data), (key, value) => {
-                if (typeof value === 'object' && '$jsan' in value) {
-                  // parse jsan
-                  // from https://github.com/kolodny/jsan/blob/7216568a9a7969dfa81b834236595e862fdde984/lib/utils.js#L23C48-L23C48
-                  const type = value.$jsan[0];
-                  const rest = value.$jsan.slice(1);
-                  if (type === 'd') return new Date(+rest);
-                  if (type === 'u') return undefined;
-                  // other types is not needed;
-                }
-                if (key.endsWith('Map')) return value.data;
-                return value;
-              }),
-            ),
-          );
-        }
-        enqueueSnackbar(t`升级成功，数据没有受到影响`, { variant: 'info' });
-      } catch (e) {
-        console.error(e);
-        await browser.storage.local.clear();
-        enqueueSnackbar(t`迁移失败，已清除全部数据`, { variant: 'error' });
-      }
-    }
-  } else {
-    console.info('Migration not necessary.');
+  if (oldVersion !== currentVersion) {
+    await browser.storage.local.set({ [STORAGE_KEY_VERSION]: currentVersion });
+  }
 
-    if (oldData !== undefined) {
-      try {
+  if (upgrading && compareVersion(oldVersion, '4.5.0', '<')) {
+    dispatch(clearFetchedData());
+    enqueueSnackbar(t`升级成功，所有本地数据（除配置）已经被清除`, { variant: 'warning' });
+  } else if (oldVersion !== undefined) {
+    const legacyFormat = upgrading && compareVersion(oldVersion, '4.6.0', '<');
+    try {
+      if (legacyFormat) {
+        const { [STORAGE_KEY_REDUX_LEGACY]: legacy } =
+          await browser.storage.local.get(STORAGE_KEY_REDUX_LEGACY);
+        if (typeof legacy !== 'string') throw new Error('Missing legacy Redux data');
+        dispatch(
+          loadData(
+            JSON.parse(JSON.parse(JSON.parse(legacy).data), (key, value) => {
+              if (typeof value === 'object' && '$jsan' in value) {
+                // parse jsan
+                // from https://github.com/kolodny/jsan/blob/7216568a9a7969dfa81b834236595e862fdde984/lib/utils.js#L23C48-L23C48
+                const type = value.$jsan[0];
+                const rest = value.$jsan.slice(1);
+                if (type === 'd') return new Date(+rest);
+                if (type === 'u') return undefined;
+                // other types is not needed;
+              }
+              if (key.endsWith('Map')) return value.data;
+              return value;
+            }),
+          ),
+        );
+      } else if (oldData !== undefined) {
         dispatch(
           loadData(
             JSON.parse(oldData, (key, value) => {
               if (
                 key === 'date' ||
                 key === 'deadline' ||
+                key === 'lateSubmissionDeadline' ||
                 key.endsWith('Date') ||
                 key.endsWith('Time')
               )
@@ -449,8 +436,14 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
             }),
           ),
         );
-      } catch (e) {
-        console.error(e);
+      }
+      if (upgrading) enqueueSnackbar(t`升级成功，数据没有受到影响`, { variant: 'info' });
+    } catch (e) {
+      console.error(e);
+      if (legacyFormat) {
+        await browser.storage.local.clear();
+        enqueueSnackbar(t`迁移失败，已清除全部数据`, { variant: 'error' });
+      } else {
         await browser.storage.local.remove(STORAGE_KEY_REDUX);
         enqueueSnackbar(t`加载数据失败，已清除数据`, { variant: 'error' });
       }
