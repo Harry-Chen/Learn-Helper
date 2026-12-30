@@ -69,32 +69,24 @@ export const {
 
 export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, RootState, unknown, Action>;
 
-export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
-  let username: string | undefined;
-  let password: string | undefined;
-  const credential = await getStoredCredential();
-  if (credential) {
-    ({ username, password } = credential);
+async function signIn(helper: Learn2018Helper, username?: string, password?: string) {
+  try {
+    const { fingerPrint, fingerGenPrint, fingerGenPrint3 } = await getFinger();
+    await helper.login(username, password, fingerPrint, fingerGenPrint, fingerGenPrint3);
+  } catch (e) {
+    await clearStoredFinger();
+    throw e;
   }
+}
 
+export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
+  const credential = await getStoredCredential();
   dispatch(toggleLoginDialogProgress(true));
   const helper = new Learn2018Helper();
 
-  // wait at most 5 seconds for timeout
-  const timeout = new Promise((_, reject) => {
-    setTimeout(() => {
-      reject(new Error('TIMEOUT'));
-    }, 5000);
-  });
-
   try {
-    const { fingerPrint, fingerGenPrint, fingerGenPrint3 } = await getFinger();
-    await Promise.race([
-      helper.login(username, password, fingerPrint, fingerGenPrint, fingerGenPrint3),
-      timeout,
-    ]);
+    await signIn(helper, credential?.username, credential?.password);
   } catch (e) {
-    await clearStoredFinger();
     if (credential) {
       enqueueSnackbar(t`登录失败：${formatError(e)}`, { variant: 'error' });
     } else {
@@ -149,21 +141,7 @@ export const refresh = (): AppThunk<Promise<void>> => async (dispatch, getState)
   try {
     // login on every refresh (if stored)
     const credential = await getStoredCredential();
-    const { fingerPrint, fingerGenPrint, fingerGenPrint3 } = await getFinger();
-    if (credential) {
-      try {
-        await helper.login(
-          credential.username,
-          credential.password,
-          fingerPrint,
-          fingerGenPrint,
-          fingerGenPrint3,
-        );
-      } catch (e) {
-        await clearStoredFinger();
-        throw e;
-      }
-    }
+    if (credential) await signIn(helper, credential.username, credential.password);
     dispatch(loggedIn());
 
     const semesters = await helper.getSemesterIdList();

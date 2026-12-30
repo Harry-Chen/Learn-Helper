@@ -22,10 +22,6 @@ function isFingerInfo(value: unknown): value is FingerInfo {
   );
 }
 
-async function storeFinger(finger: FingerInfo): Promise<void> {
-  await browser.storage.session.set({ [STORAGE_KEY_FINGER]: finger });
-}
-
 export async function clearStoredFinger(): Promise<void> {
   await browser.storage.session.remove([STORAGE_KEY_FINGER]);
 }
@@ -41,9 +37,7 @@ interface ProtocolMap {
   sendFinger(finger: FingerInfo): void;
 }
 
-const { onMessage, sendMessage } = defineExtensionMessaging<ProtocolMap>();
-
-export { sendMessage };
+export const messaging = defineExtensionMessaging<ProtocolMap>();
 
 export async function getFinger(): Promise<FingerInfo> {
   const finger = await getStoredFinger();
@@ -52,14 +46,23 @@ export async function getFinger(): Promise<FingerInfo> {
   if (!(await hasPermission())) {
     throw new Error('No permission to access learn.tsinghua.edu.cn');
   }
-  await browser.tabs.create({ url: LEARN_TSINGHUA_LOGIN_URL, active: false });
 
-  return new Promise((resolve) => {
-    const listener = onMessage('sendFinger', async (msg) => {
-      const finger = msg.data;
-      listener();
-      await storeFinger(finger);
-      resolve(finger);
-    });
+  let unsubscribe: (() => void) | undefined;
+  let timer: number | undefined;
+  const data = await new Promise<FingerInfo>((resolve, reject) => {
+    unsubscribe = messaging.onMessage('sendFinger', ({ data }) => resolve(data));
+    const tab = browser.tabs.create({ url: LEARN_TSINGHUA_LOGIN_URL, active: false });
+    tab.catch(reject);
+    timer = window.setTimeout(() => {
+      reject(new Error('TIMEOUT'));
+      tab
+        .then(({ id }) => (id === undefined ? undefined : browser.tabs.remove(id)))
+        .catch(console.warn);
+    }, 5000);
+  }).finally(() => {
+    window.clearTimeout(timer);
+    unsubscribe?.();
   });
+  await browser.storage.session.set({ [STORAGE_KEY_FINGER]: data });
+  return data;
 }

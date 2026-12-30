@@ -1,5 +1,5 @@
 import { storeCredential } from '../src/utils/auth';
-import { type FingerInfo, sendMessage } from '../src/utils/finger';
+import { type FingerInfo, messaging } from '../src/utils/finger';
 
 const LOCALFORAGE_DB_NAME = 'localforage';
 const LOCALFORAGE_STORE_NAME = 'keyvaluepairs';
@@ -73,12 +73,12 @@ function readBrowserFpFromIndexedDB(): Promise<string | undefined> {
               };
             };
           };
-        } catch (_e) {
+        } catch {
           db.close();
           resolve(undefined);
         }
       };
-    } catch (_e) {
+    } catch {
       resolve(undefined);
     }
   });
@@ -91,10 +91,10 @@ function readBrowserFpFromLocalStorage(): string | undefined {
     try {
       const parsed: unknown = JSON.parse(raw);
       return isValidBrowserFp(parsed) ? parsed : undefined;
-    } catch (_e) {
+    } catch {
       return isValidBrowserFp(raw) ? raw : undefined;
     }
-  } catch (_e) {
+  } catch {
     return undefined;
   }
 }
@@ -158,11 +158,11 @@ export default defineContentScript({
     try {
       const finger = await collectFingerInfo(document);
       if (finger) {
-        await sendMessage('sendFinger', finger);
+        await messaging.sendMessage('sendFinger', finger);
         close();
         return;
       }
-    } catch (_e) {}
+    } catch {}
 
     const form = document.querySelector<HTMLFormElement>('#theform');
     if (!form) return;
@@ -184,7 +184,7 @@ export default defineContentScript({
         <input type="checkbox" id="helperSave" style="margin-top: 5px;">
         <span style="margin-left: 8px; line-height: 1.6;" title="${hint}">${label}</span>
       </div>`;
-    form.insertBefore(tmp.firstElementChild!, form.children[3]);
+    form.insertBefore(tmp.firstElementChild!, form.children.item(3));
 
     btn.addEventListener('click', async (_e) => {
       const username = form.querySelector<HTMLInputElement>('#i_user')!.value;
