@@ -261,7 +261,9 @@ const ContentDetail = ({ content }: ContentDetailProps) => {
         </Button>
       )}
       {showPreviewFrame && preview && (
-        <IframeWrapper className={styles.content_detail_preview} url={fileToPreview.previewUrl} />
+        <div className={styles.content_detail_preview}>
+          <IframeWrapper url={fileToPreview.previewUrl} />
+        </div>
       )}
     </section>
   );

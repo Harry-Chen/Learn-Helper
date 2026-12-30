@@ -63,13 +63,14 @@
 
 .content_detail_preview {
   margin: 10px 80px;
+}
+
+.content_detail_preview > iframe {
+  display: block;
   border: none;
-  min-width: 400px;
-  width: -webkit-fill-available;
-  width: -moz-available;
+  width: 100%;
   min-height: 600px;
-  height: -webkit-fill-available;
-  height: -moz-available;
+  height: 100%;
 }
 
 @media (max-width: 1280px) {
