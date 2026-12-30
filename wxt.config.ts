@@ -13,6 +13,7 @@ import { version as versionMui } from './node_modules/@mui/material/package.json
 import { version as versionReact } from './node_modules/react/package.json';
 import { version as versionThuLearnLib } from './node_modules/thu-learn-lib/package.json';
 import { author, version } from './package.json';
+import { EMBEDDED_PREVIEW_SUFFIX } from './src/constants';
 
 const runCmd = (cmd: string) => execSync(cmd).toString().trim();
 
@@ -71,6 +72,15 @@ export default defineConfig({
     version,
     action: {},
     host_permissions: ['*://learn.tsinghua.edu.cn/*', '*://id.tsinghua.edu.cn/*'],
+    content_scripts: [
+      {
+        matches: [
+          `https://learn.tsinghua.edu.cn/f/wlxt/kc/wj_wjb/*/beforePlay?*${EMBEDDED_PREVIEW_SUFFIX}`,
+        ],
+        all_frames: true,
+        css: ['content-scripts/preview.css'],
+      },
+    ],
     permissions:
       browser === 'firefox'
         ? ['storage', 'downloads']

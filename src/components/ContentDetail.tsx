@@ -7,6 +7,7 @@ import { type ReactNode, useState } from 'react';
 import { ContentType, type RemoteFile } from 'thu-learn-lib';
 import { useLocation } from 'wouter';
 
+import { EMBEDDED_PREVIEW_SUFFIX } from '../constants';
 import type { ContentInfo, FileInfo, HomeworkInfo, NotificationInfo } from '../types/data';
 import {
   formatDateTime,
@@ -262,7 +263,7 @@ const ContentDetail = ({ content }: ContentDetailProps) => {
       )}
       {showPreviewFrame && preview && (
         <div className={styles.content_detail_preview}>
-          <IframeWrapper url={fileToPreview.previewUrl} />
+          <IframeWrapper url={fileToPreview.previewUrl + EMBEDDED_PREVIEW_SUFFIX} />
         </div>
       )}
     </section>

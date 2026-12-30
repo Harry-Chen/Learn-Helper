@@ -1,0 +1,8 @@
+/* Web Learning forces embedded images to 590 × 360: https://github.com/Harry-Chen/Learn-Helper/issues/120 */
+body > img[src*='/picUrl?'][style*='590px'][style*='360px'] {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  width: auto !important;
+  height: auto !important;
+}
