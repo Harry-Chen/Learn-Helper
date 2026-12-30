@@ -3,6 +3,13 @@
 ## 4.7.3
 
 - [FIX] 修复网络学堂票据漫游接口更新导致自动登录失败的问题 ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))
+- [FIX] 改善浏览器指纹变化时的信任设备登录体验 ([#183](https://github.com/Harry-Chen/Learn-Helper/issues/183))
+- [FIX] 修复身份认证页面无响应时登录界面一直处于加载状态的问题
+- [FIX] 修复扩展升级后已读、星标和忽略状态可能丢失的问题
+- [FIX] 修复允许补交的作业在离线查看时可能出现的错误
+- [FIX] 修复 Chrome 下附件预览区域宽度异常的问题
+- [FIX] 修复图片附件预览比例失常的问题 ([#169](https://github.com/Harry-Chen/Learn-Helper/issues/169))
+- [CHANGE] 升级 thu-learn-lib 至 v4.2.8
 
 ## 4.7.2
 

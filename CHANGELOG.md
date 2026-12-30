@@ -3,6 +3,13 @@
 ## 4.7.3
 
 - FIX Auto-login failure after Web Learning updated the SSO roaming endpoint ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))
+- FIX Improve trusted-device login when the browser fingerprint changes ([#183](https://github.com/Harry-Chen/Learn-Helper/issues/183))
+- FIX Keep the login dialog from remaining in a loading state when the authentication page does not respond
+- FIX Preserve read, starred and ignored states when upgrading the extension
+- FIX Prevent errors when viewing late-submission homework offline
+- FIX Restore the full width of attachment previews in Chrome
+- FIX Preserve the aspect ratio of image attachments ([#169](https://github.com/Harry-Chen/Learn-Helper/issues/169))
+- CHANGE Upgrade thu-learn-lib to v4.2.8
 
 ## 4.7.2
 
