@@ -2,6 +2,7 @@
 
 ## 4.7.3
 
+- [ADD] 2027 新年快乐！
 - [FIX] 修复网络学堂票据漫游接口更新导致自动登录失败的问题 ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))
 - [FIX] 改善浏览器指纹变化时的信任设备登录体验 ([#183](https://github.com/Harry-Chen/Learn-Helper/issues/183))
 - [FIX] 修复身份认证页面无响应时登录界面一直处于加载状态的问题
