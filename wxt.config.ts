@@ -93,6 +93,10 @@ export default defineConfig({
       browser_specific_settings: {
         gecko: {
           id: '{b3a44052-5d0d-4ef9-9744-93b6f5ca7398}',
+          strict_min_version: '142.0',
+          data_collection_permissions: {
+            required: ['authenticationInfo', 'websiteContent'],
+          },
         },
       },
     }),
@@ -108,7 +112,7 @@ export default defineConfig({
   zip: {
     artifactTemplate: `{{name}}-{{version}}-${gitBranch}-${gitVersion}-{{browser}}.zip`,
     sourcesTemplate: `{{name}}-{{version}}-${gitBranch}-${gitVersion}-sources.zip`,
-    excludeSources: ['design/**', 'stats.html'],
+    excludeSources: ['design/**', 'dist-zip/**', 'stats.html'],
   },
   outDir: 'dist',
 });

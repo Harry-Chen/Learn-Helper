@@ -10,6 +10,7 @@
 - FIX Restore the full width of attachment previews in Chrome
 - FIX Preserve the aspect ratio of image attachments ([#169](https://github.com/Harry-Chen/Learn-Helper/issues/169))
 - CHANGE Upgrade thu-learn-lib to v4.2.8
+- CHANGE Firefox now asks for permission to transmit authentication information and website content on install or update. Requires Firefox 142 or later.
 
 ## 4.7.2
 

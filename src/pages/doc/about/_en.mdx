@@ -14,8 +14,18 @@ Contact us:
 This extension is open source on [GitHub](https://github.com/Harry-Chen/Learn-Helper) under the MIT license with additional terms.
 Before using the source code of this extension, please ensure that you have fully understood and accepted the content of the agreement and its additional terms.
 
-This extension will not send any information to any site except Tsinghua University Web Learning and Electric ID Service System.
-With the user's explicit consent, the plugin stores user credentials locally.
+## Sign-in and data transmission
+
+Learn Helper tries to sign you in when you open the extension page and periodically checks your session while the page stays open.
+When needed for authentication, it sends the browser fingerprint fields supplied by Tsinghua's sign-in page back to Tsinghua's identity service.
+Learn Helper saves your username and password locally only if you enable automatic sign-in.
+With this option enabled, it sends your username and encrypted password to that service when you need to sign in again.
+Signing out of Learn Helper removes your saved credentials.
+
+Learn Helper uses sign-in tickets, session cookies and request tokens to access Tsinghua Web Learning and cache courses, assignments and notices locally.
+It sends these requests only to Tsinghua's identity service and Web Learning. The extension developers do not receive this data.
+
+## Disclaimer
 
 This extension provides a best-effort service, but the author is not responsible for any consequences caused by using this extension,
 This includes, but is not limited to, downloaded files being corrupted, assignment deadlines missed, notifications not being updated in a timely manner, Web Learning being unavailable or being attacked,

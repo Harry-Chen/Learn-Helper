@@ -30,7 +30,7 @@ A browser extension for [Web Learning](https://learn.tsinghua.edu.cn) of Tsinghu
 
 - [Chrome Web Store](https://chrome.google.com/webstore/detail/learn-helper/mdehapphdlihjjgkhmoiknmnhcjpjall)
 - [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dhddjfhadejlhiaafnbadhaeichbkgil)
-- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/thu-learn-helper) ([Self-hosted version](https://harrychen.xyz/learn/))
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/thu-learn-helper) ([Self-hosted version](https://harrychen.xyz/learn/)), Firefox 142 or later
 
 Or you can install the unpacked version from releases.
 

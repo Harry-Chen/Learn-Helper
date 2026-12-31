@@ -10,6 +10,7 @@
 - [FIX] 修复 Chrome 下附件预览区域宽度异常的问题
 - [FIX] 修复图片附件预览比例失常的问题 ([#169](https://github.com/Harry-Chen/Learn-Helper/issues/169))
 - [CHANGE] 升级 thu-learn-lib 至 v4.2.8
+- [CHANGE] Firefox 版使用浏览器内置的数据传输授权提示，安装或更新时会请求授权传输认证信息和网站内容。最低支持 Firefox 142。
 
 ## 4.7.2
 
